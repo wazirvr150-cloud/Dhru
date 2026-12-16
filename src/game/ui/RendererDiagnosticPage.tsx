@@ -110,14 +110,13 @@ export const RendererDiagnosticPage: React.FC = () => {
         </p>
         <h1 className="font-display text-xl md:text-2xl">3D Rendering Isolation Test</h1>
         <p className="max-w-3xl text-xs leading-relaxed text-[#aab5c5]">
-          Switch one layer at a time. This page does not write save data or change game settings.
+          Switch one layer at a time. The same WebGL context is reused to avoid exhausting browser GPU contexts. This page does not write save data or change game settings.
         </p>
       </header>
 
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 p-4 md:grid-cols-[minmax(0,1fr)_300px] md:p-6">
         <section className="relative min-h-[42vh] overflow-hidden rounded-xl border border-white/10 bg-[#101722] md:min-h-0">
           <Canvas
-            key={mode}
             shadows
             dpr={[1, 1.5]}
             camera={{ fov: 42, near: 0.1, far: 60, position: [0, 2.1, 6] }}
