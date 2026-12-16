@@ -29,7 +29,7 @@ export const MainMenu: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-20 flex flex-col justify-between p-6 md:p-12 bg-gradient-to-r from-[#06080f]/92 via-[#06080f]/60 to-transparent">
+    <div id="main-menu" data-testid="main-menu" className="fixed inset-0 z-20 flex flex-col justify-between p-6 md:p-12 bg-gradient-to-r from-[#06080f]/92 via-[#06080f]/60 to-transparent">
       {/* Top Bar */}
       <div className="flex items-center justify-between">
         <div className="text-xs tracking-[0.25em] text-[#d9b25f] uppercase">
@@ -37,6 +37,9 @@ export const MainMenu: React.FC = () => {
         </div>
         {subScreen !== 'home' && (
           <button
+            id="menu-back-to-title"
+            data-testid="menu-back-to-title"
+            aria-label="Back to Title"
             onClick={() => setSubScreen('home')}
             className="px-4 py-2 text-xs font-medium text-[#f3efe6] bg-[#141722] border border-[#d9b25f]/30 rounded hover:border-[#d9b25f] transition-colors whitespace-nowrap cursor-pointer"
           >
@@ -62,6 +65,9 @@ export const MainMenu: React.FC = () => {
             <div className="mt-8 flex flex-col gap-3 max-w-xs">
               {hasSaveData && (
                 <button
+                  id="menu-continue-journey"
+                  data-testid="menu-continue-journey"
+                  aria-label="Continue Journey"
                   onClick={handleContinue}
                   className="flex items-center justify-between px-5 py-3.5 text-sm font-semibold text-[#0b0d13] bg-[#d9b25f] hover:bg-[#e7c578] rounded transition-colors cursor-pointer"
                 >
@@ -71,6 +77,9 @@ export const MainMenu: React.FC = () => {
               )}
 
               <button
+                id="menu-start-new-game"
+                data-testid="menu-start-new-game"
+                aria-label="Start New Game"
                 onClick={handleStart}
                 className={`flex items-center justify-between px-5 py-3.5 text-sm font-semibold rounded transition-colors cursor-pointer ${
                   hasSaveData
@@ -83,6 +92,9 @@ export const MainMenu: React.FC = () => {
               </button>
 
               <button
+                id="menu-chapter-select"
+                data-testid="menu-chapter-select"
+                aria-label="Chapter Select"
                 onClick={() => {
                   audioEngine.unlock();
                   setSubScreen('chapters');
@@ -94,6 +106,9 @@ export const MainMenu: React.FC = () => {
               </button>
 
               <button
+                id="menu-settings"
+                data-testid="menu-settings"
+                aria-label="Settings"
                 onClick={() => {
                   audioEngine.unlock();
                   setSubScreen('settings');
@@ -105,6 +120,9 @@ export const MainMenu: React.FC = () => {
               </button>
 
               <button
+                id="menu-about-credits"
+                data-testid="menu-about-credits"
+                aria-label="About and Credits"
                 onClick={() => setSubScreen('credits')}
                 className="flex items-center justify-between px-5 py-3 text-sm text-[#e6dfd1] bg-[#11141e]/95 border border-white/10 hover:border-[#d9b25f]/50 rounded transition-colors cursor-pointer"
               >
@@ -127,6 +145,9 @@ export const MainMenu: React.FC = () => {
                 return (
                   <button
                     key={ch.id}
+                    id={`chapter-select-${ch.id}`}
+                    data-testid={`chapter-select-${ch.id}`}
+                    aria-label={`Open ${ch.code}: ${ch.title}`}
                     onClick={() => {
                       audioEngine.unlock();
                       loadChapter(ch.id);

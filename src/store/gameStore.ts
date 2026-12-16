@@ -165,22 +165,115 @@ const defaultSettings: GameSettings = {
   shoulderOffset: 0.45,
 };
 
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function clampNumber(value: unknown, min: number, max: number, fallback: number): number {
+  if (typeof value !== 'number' || !Number.isFinite(value)) return fallback;
+  return Math.min(max, Math.max(min, value));
+}
+
+function enumValue<T extends string>(
+  value: unknown,
+  allowed: readonly T[],
+  fallback: T
+): T {
+  return typeof value === 'string' && allowed.includes(value as T)
+    ? (value as T)
+    : fallback;
+}
+
+function stringArray(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return Array.from(
+    new Set(
+      value
+        .filter((item): item is string => typeof item === 'string')
+        .map((item) => item.trim().slice(0, 240))
+        .filter(Boolean)
+    )
+  ).slice(0, 200);
+}
+
 function loadSavedSettings(): GameSettings {
   try {
     const raw = localStorage.getItem(SETTINGS_KEY);
-    if (!raw) return defaultSettings;
-    return { ...defaultSettings, ...JSON.parse(raw) };
+    if (!raw) return { ...defaultSettings };
+
+    const parsed: unknown = JSON.parse(raw);
+    if (!isRecord(parsed)) return { ...defaultSettings };
+
+    return {
+      graphicsQuality: enumValue(parsed.graphicsQuality, ['low', 'medium', 'high', 'ultra'], defaultSettings.graphicsQuality),
+      shadowQuality: enumValue(parsed.shadowQuality, ['off', 'medium', 'high', 'ultra'], defaultSettings.shadowQuality),
+      resolutionScale: clampNumber(parsed.resolutionScale, 0.65, 1, defaultSettings.resolutionScale),
+      masterVolume: clampNumber(parsed.masterVolume, 0, 1, defaultSettings.masterVolume),
+      musicVolume: clampNumber(parsed.musicVolume, 0, 1, defaultSettings.musicVolume),
+      sfxVolume: clampNumber(parsed.sfxVolume, 0, 1, defaultSettings.sfxVolume),
+      dialogueVolume: clampNumber(parsed.dialogueVolume, 0, 1, defaultSettings.dialogueVolume),
+      cameraSensitivity: clampNumber(parsed.cameraSensitivity, 0.4, 2.2, defaultSettings.cameraSensitivity),
+      subtitlesEnabled: typeof parsed.subtitlesEnabled === 'boolean' ? parsed.subtitlesEnabled : defaultSettings.subtitlesEnabled,
+      showMobileControls: enumValue(parsed.showMobileControls, ['auto', 'on', 'off'], defaultSettings.showMobileControls),
+      shoulderOffset: clampNumber(parsed.shoulderOffset, 0, 0.7, defaultSettings.shoulderOffset),
+    };
   } catch {
-    return defaultSettings;
+    // Corrupt or unavailable browser storage must never prevent the game booting.
+    return { ...defaultSettings };
   }
+}
+
+function normalizeSavedProgress(value: unknown): SavedProgress | null {
+  if (!isRecord(value)) return null;
+
+  const validChapterIds = new Set(CHAPTERS.map((chapter) => chapter.id));
+  const requestedChapter = Number.isInteger(value.currentChapter)
+    ? (value.currentChapter as number)
+    : 0;
+  const currentChapter = validChapterIds.has(requestedChapter) ? requestedChapter : 0;
+  const chapterMeta = CHAPTERS.find((chapter) => chapter.id === currentChapter) ?? CHAPTERS[0];
+
+  const unlockedChapters = Array.isArray(value.unlockedChapters)
+    ? value.unlockedChapters.filter(
+        (chapter): chapter is number =>
+          typeof chapter === 'number' &&
+          Number.isInteger(chapter) &&
+          validChapterIds.has(chapter)
+      )
+    : [];
+  const normalizedUnlocked = Array.from(new Set([0, 1, ...unlockedChapters, currentChapter]))
+    .sort((a, b) => a - b);
+
+  const currentStage =
+    typeof value.currentStage === 'string' && value.currentStage.trim()
+      ? value.currentStage.trim().slice(0, 80)
+      : chapterMeta.defaultStage;
+
+  return {
+    currentChapter,
+    currentStage,
+    unlockedChapters: normalizedUnlocked,
+    anantaPetals: Math.round(clampNumber(value.anantaPetals, 0, 5, 0)),
+    clues: stringArray(value.clues),
+    memories: stringArray(value.memories),
+    hasWoodenSword: value.hasWoodenSword === true,
+    hasEmberBlade: value.hasEmberBlade === true,
+    hasFlutePendant: value.hasFlutePendant === true,
+    hasSilverPebble: value.hasSilverPebble === true,
+    hasKeyOfSilence: value.hasKeyOfSilence === true,
+    hasChalice: value.hasChalice === true,
+    completedStory: value.completedStory === true,
+    timestamp: clampNumber(value.timestamp, 0, Number.MAX_SAFE_INTEGER, Date.now()),
+  };
 }
 
 function readSavedProgress(): SavedProgress | null {
   try {
     const raw = localStorage.getItem(SAVE_KEY);
     if (!raw) return null;
-    return JSON.parse(raw) as SavedProgress;
+    return normalizeSavedProgress(JSON.parse(raw));
   } catch {
+    // Corrupt or unavailable browser storage is treated as a fresh save.
     return null;
   }
 }
