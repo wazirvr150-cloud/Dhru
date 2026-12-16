@@ -3,8 +3,9 @@ import { Canvas, useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 import { CharacterRig } from '../characters/CharacterRig';
 import { StudioEnvironmentRig } from '../effects/AtmosphereEffects';
+import { PostProcessingRig } from '../effects/PostProcessingRig';
 
-type DiagnosticMode = 'bare' | 'character' | 'environment';
+type DiagnosticMode = 'bare' | 'character' | 'environment' | 'postprocessing';
 
 const MODE_COPY: Record<DiagnosticMode, { label: string; description: string }> = {
   bare: {
@@ -16,8 +17,12 @@ const MODE_COPY: Record<DiagnosticMode, { label: string; description: string }> 
     description: 'The production Dhruvendra rig, with simple lights and no environment processing.',
   },
   environment: {
-    label: 'Environment rig',
-    description: 'A simple mesh plus the production PMREM / RoomEnvironment rig.',
+    label: 'Environment hook',
+    description: 'The production environment hook, currently disabled while reflections are validated.',
+  },
+  postprocessing: {
+    label: 'Post-processing',
+    description: 'EffectComposer, bloom, and color grading over a rotating test mesh.',
   },
 };
 
@@ -62,6 +67,7 @@ const DiagnosticScene: React.FC<{
       <directionalLight position={[4, 7, 6]} intensity={2.0} color="#ffe0ad" />
 
       {mode === 'environment' && <StudioEnvironmentRig />}
+      {mode === 'postprocessing' && <PostProcessingRig quality="high" />}
 
       {mode === 'character' ? (
         <>
@@ -88,7 +94,7 @@ const DiagnosticScene: React.FC<{
 
 /**
  * Production-only, query-gated smoke-test page for isolating the WebGL/R3F,
- * procedural-character, and PMREM environment layers without changing the game.
+ * procedural-character, environment hook, and post-processing layers without changing the game.
  * Open with ?rendererDiagnostic=1.
  */
 export const RendererDiagnosticPage: React.FC = () => {
@@ -140,7 +146,7 @@ export const RendererDiagnosticPage: React.FC = () => {
           <section>
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-[#8f9db2]">Test layers</p>
             <div className="mt-3 grid gap-2">
-              {(['bare', 'character', 'environment'] as DiagnosticMode[]).map((value) => (
+              {(['bare', 'character', 'environment', 'postprocessing'] as DiagnosticMode[]).map((value) => (
                 <button
                   key={value}
                   type="button"
