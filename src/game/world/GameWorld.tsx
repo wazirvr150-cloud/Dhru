@@ -1,10 +1,10 @@
-import React, { Suspense, useEffect, useMemo, useRef } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Physics } from '@react-three/rapier';
 import type { RapierRigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { useGameStore } from '../../store/gameStore';
-import { isSoftwareWebGL } from '../materials/proceduralTextures';
+import { getWebGLCapabilityReport } from '../materials/proceduralTextures';
 import { StudioEnvironmentRig } from '../effects/AtmosphereEffects';
 import { ThirdPersonCamera } from '../camera/ThirdPersonCamera';
 import { PlayerController } from '../player/PlayerController';
@@ -113,8 +113,11 @@ export const GameWorld: React.FC<{ onCanvasElement?: (el: HTMLCanvasElement) => 
   const currentStage = useGameStore((s) => s.currentStage);
   const settings = useGameStore((s) => s.settings);
   const playerRigidBodyRef = useRef<RapierRigidBody | null>(null);
+  const [rendererCanvas, setRendererCanvas] = useState<HTMLCanvasElement | null>(null);
+  const [contextLost, setContextLost] = useState(false);
 
-  const softwareGl = useMemo(() => isSoftwareWebGL(), []);
+  const capabilities = useMemo(() => getWebGLCapabilityReport(), []);
+  const softwareGl = capabilities.software;
   const dpr = useMemo(() => {
     if (softwareGl) return 1;
     const base = Math.min(window.devicePixelRatio || 1, 2);
@@ -127,18 +130,47 @@ export const GameWorld: React.FC<{ onCanvasElement?: (el: HTMLCanvasElement) => 
   // path until the isolated post-processing diagnostic passes consistently.
   const spawn = getSpawnConfig(currentChapter, currentStage);
 
-  // WebGL context loss safety listener
+  // Listen on the actual game canvas so a GPU reset is visible to the player.
   useEffect(() => {
-    const onLost = (e: Event) => {
-      e.preventDefault();
+    if (!rendererCanvas) return;
+
+    const onLost = (event: Event) => {
+      event.preventDefault();
+      setContextLost(true);
     };
-    window.addEventListener('webglcontextlost', onLost);
-    return () => window.removeEventListener('webglcontextlost', onLost);
-  }, []);
+    const onRestored = () => setContextLost(false);
+
+    rendererCanvas.addEventListener('webglcontextlost', onLost);
+    rendererCanvas.addEventListener('webglcontextrestored', onRestored);
+    return () => {
+      rendererCanvas.removeEventListener('webglcontextlost', onLost);
+      rendererCanvas.removeEventListener('webglcontextrestored', onRestored);
+    };
+  }, [rendererCanvas]);
 
   return (
     <div className="fixed inset-0 w-full h-full bg-[#06080f]">
       <Canvas
+        fallback={
+          <div
+            role="alert"
+            className="flex h-full w-full flex-col items-center justify-center gap-3 bg-[#06080f] px-6 text-center text-[#f3efe6]"
+          >
+            <h2 className="font-display text-2xl">3D graphics could not be initialized</h2>
+            <p className="max-w-md text-sm leading-relaxed text-[#bdb8ad]">
+              Dhruvendra requires WebGL 2. Enable hardware acceleration and WebGL in your browser,
+              then reload the game. Your saved journey remains in this browser.
+            </p>
+            <p className="max-w-md text-xs text-[#8f9db2]">{capabilities.message}</p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="rounded bg-[#d9b25f] px-4 py-2 text-sm font-semibold text-[#090b10] hover:bg-[#e7c578]"
+            >
+              Retry graphics
+            </button>
+          </div>
+        }
         shadows={shadowsEnabled}
         dpr={dpr}
         camera={{ fov: 50, near: 0.15, far: 160, position: [0, 4, 14] }}
@@ -149,6 +181,7 @@ export const GameWorld: React.FC<{ onCanvasElement?: (el: HTMLCanvasElement) => 
           toneMappingExposure: 1.08,
         }}
         onCreated={({ gl }) => {
+          setRendererCanvas(gl.domElement);
           onCanvasElement?.(gl.domElement);
         }}
       >
@@ -185,6 +218,28 @@ export const GameWorld: React.FC<{ onCanvasElement?: (el: HTMLCanvasElement) => 
           )}
         </Suspense>
       </Canvas>
+      {contextLost && (
+        <div
+          role="alert"
+          aria-live="assertive"
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-[#06080f]/95 p-6 text-center text-[#f3efe6]"
+        >
+          <div className="max-w-md rounded-xl border border-[#d9b25f]/30 bg-[#10141e] p-6">
+            <h2 className="font-display text-2xl">Graphics connection interrupted</h2>
+            <p className="mt-3 text-sm leading-relaxed text-[#bdb8ad]">
+              The browser lost the WebGL 2 graphics context. The game will recover automatically
+              when the browser restores it. You can reload the graphics view if it does not return.
+            </p>
+            <button
+              type="button"
+              onClick={() => window.location.reload()}
+              className="mt-5 rounded bg-[#d9b25f] px-4 py-2 text-sm font-semibold text-[#090b10] hover:bg-[#e7c578]"
+            >
+              Reload graphics
+            </button>
+          </div>
+        </div>
+      )}
     </div>
   );
 };
