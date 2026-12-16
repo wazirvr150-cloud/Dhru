@@ -6,7 +6,6 @@ import * as THREE from 'three';
 import { useGameStore } from '../../store/gameStore';
 import { isSoftwareWebGL } from '../materials/proceduralTextures';
 import { StudioEnvironmentRig } from '../effects/AtmosphereEffects';
-import { PostProcessingRig } from '../effects/PostProcessingRig';
 import { ThirdPersonCamera } from '../camera/ThirdPersonCamera';
 import { PlayerController } from '../player/PlayerController';
 import { RealmAranyapura } from '../scenes/RealmAranyapura';
@@ -123,8 +122,9 @@ export const GameWorld: React.FC<{ onCanvasElement?: (el: HTMLCanvasElement) => 
   }, [softwareGl, settings.resolutionScale]);
 
   const shadowsEnabled = !softwareGl && settings.shadowQuality !== 'off';
-  const usePostFx =
-    !softwareGl && (settings.graphicsQuality === 'high' || settings.graphicsQuality === 'ultra');
+  // EffectComposer / UnrealBloomPass has produced an intermittent renderer recovery
+  // on the deployed browser test matrix. Keep gameplay on the stable direct-render
+  // path until the isolated post-processing diagnostic passes consistently.
   const spawn = getSpawnConfig(currentChapter, currentStage);
 
   // WebGL context loss safety listener
@@ -153,7 +153,6 @@ export const GameWorld: React.FC<{ onCanvasElement?: (el: HTMLCanvasElement) => 
         }}
       >
         <StudioEnvironmentRig />
-        {usePostFx && <PostProcessingRig quality={settings.graphicsQuality} />}
         <Suspense fallback={null}>
           {phase === 'menu' || phase === 'ending' ? (
             <MenuBackdropScene />
