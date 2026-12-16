@@ -65,6 +65,17 @@ class AudioEngine {
     }
   }
 
+  // Browsers may throttle or continue background work when a tab is hidden.
+  // Suspend the audio context to stop needless audio processing; unlock()
+  // resumes it from the next explicit user interaction.
+  public suspendForBackground() {
+    if (this.ctx?.state === 'running') {
+      void this.ctx.suspend().catch(() => {
+        // Some browsers may reject a background suspend during page teardown.
+      });
+    }
+  }
+
   public setVolumes(master: number, music: number, sfx: number, dialogue: number) {
     this.masterVol = master;
     this.musicVol = music;

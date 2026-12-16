@@ -73,3 +73,13 @@ The 90% figure is a target for perceived presentation quality, not a guarantee o
 ### Honest current status
 
 The new GLB validator improves reliability but does not increase visual fidelity by itself. With the current manifest empty, the character system still uses procedural fallbacks. Reaching the target depends on importing and reviewing the actual licensed art assets and on repeatable in-game visual QA.
+
+
+## Runtime resilience improvements
+
+- Browser blur and hidden-tab transitions clear all held keyboard, mouse, pointer-lock, and touch controls to prevent stuck movement or combat input.
+- Browser backgrounding suspends the Web Audio context. Audio resumes through the next explicit user gesture, following browser autoplay restrictions.
+- Keyboard shortcuts are ignored while a user is interacting with form controls or focused buttons, except Escape.
+- A React error boundary now isolates renderer failures and provides retry / page reload recovery actions while preserving browser-local saves.
+
+These changes improve stability and recoverability; they do not substitute for browser/device playtesting.
