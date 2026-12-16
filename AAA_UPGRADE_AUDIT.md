@@ -115,3 +115,13 @@ Production mitigation in this follow-up branch:
 - Profile the procedural character at realistic gameplay scale on representative low-, mid-, and high-tier devices.
 - Verify post-processing independently before treating the high/ultra graphics presets as fully validated.
 - Verify that the latest `main` commit is actually deployed by Render; repository configuration and GitHub CI success alone do not prove that a live deployment has completed.
+
+
+## WebGL capability and recovery hardening – December 16, 2026
+
+- The software-GPU detector now probes WebGL 2 specifically. Three.js `WebGLRenderer` has required WebGL 2 since r163, so a WebGL 1-only context is not treated as renderer support.
+- The main game provides a clear fallback when a WebGL 2 renderer cannot be initialized instead of leaving the scene area blank.
+- The active game canvas reports context loss and restoration. A recoverable interruption displays a reload action while retaining browser-local save data.
+- The diagnostics page reports a WebGL 2 preflight result separately from successful R3F renderer creation, making capability and renderer initialization failures easier to distinguish.
+
+These changes improve detection and failure handling; they do not emulate 3D rendering on devices or browser sessions where WebGL 2 is unavailable.
