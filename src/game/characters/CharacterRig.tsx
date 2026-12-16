@@ -298,7 +298,7 @@ function getCharacterGeos(): CharacterGeos {
     20
   );
 
-  const forearm segments = new THREE.LatheGeometry(
+  const thigh = new THREE.LatheGeometry(
     [
       new THREE.Vector2(0.056, -0.40),
       new THREE.Vector2(0.072, -0.22),
@@ -308,7 +308,7 @@ function getCharacterGeos(): CharacterGeos {
     20
   );
 
-  const thigh segments = new THREE.LatheGeometry(
+  const shin = new THREE.LatheGeometry(
     [
       new THREE.Vector2(0.038, -0.40),
       new THREE.Vector2(0.048, -0.24),
