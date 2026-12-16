@@ -11,10 +11,13 @@ import { useGameStore } from './store/gameStore';
 import { inputState, resetInputState } from './game/input/inputState';
 import { GameErrorBoundary } from './game/ui/GameErrorBoundary';
 import { CharacterReviewPage } from './game/characters/CharacterReviewPage';
+import { RendererDiagnosticPage } from './game/ui/RendererDiagnosticPage';
 import { CHAPTERS } from './story/storyData';
 import { audioEngine } from './game/audio/AudioEngine';
 
 export default function App() {
+  const isRendererDiagnosticMode =
+    new URLSearchParams(window.location.search).get('rendererDiagnostic') === '1';
   const isCharacterReviewMode =
     new URLSearchParams(window.location.search).get('characterReview') === '1';
   const phase = useGameStore((s) => s.phase);
@@ -176,6 +179,10 @@ export default function App() {
       resetInputState();
     };
   }, [isCharacterReviewMode]);
+
+  if (isRendererDiagnosticMode) {
+    return <GameErrorBoundary><RendererDiagnosticPage /></GameErrorBoundary>;
+  }
 
   if (isCharacterReviewMode) {
     return <GameErrorBoundary><CharacterReviewPage /></GameErrorBoundary>;
