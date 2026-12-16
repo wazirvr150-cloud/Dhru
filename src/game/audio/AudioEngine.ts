@@ -65,6 +65,17 @@ class AudioEngine {
     }
   }
 
+  // Browsers may throttle or continue background work when a tab is hidden.
+  // Suspend the audio context to stop needless audio processing; unlock()
+  // resumes it from the next explicit user interaction.
+  public suspendForBackground() {
+    if (this.ctx?.state === 'running') {
+      void this.ctx.suspend().catch(() => {
+        // Some browsers may reject a background suspend during page teardown.
+      });
+    }
+  }
+
   public setVolumes(master: number, music: number, sfx: number, dialogue: number) {
     this.masterVol = master;
     this.musicVol = music;
@@ -97,16 +108,40 @@ class AudioEngine {
       window.clearInterval(this.schedulerId);
       this.schedulerId = null;
     }
-    [...this.droneNodes, ...this.ambientNodes].forEach((node) => {
+    const previousNodes = [...this.droneNodes, ...this.ambientNodes];
+    const fadeSeconds = 0.75;
+    const now = this.ctx?.currentTime ?? 0;
+
+    // Fade the old drone and ambient buses before stopping their sources.
+    // This avoids abrupt clicks when moving between story realms.
+    previousNodes.forEach((node) => {
       try {
-        if ('stop' in node && typeof (node as OscillatorNode).stop === 'function') {
-          (node as OscillatorNode).stop();
+        if ('gain' in node) {
+          const gainNode = node as GainNode;
+          gainNode.gain.cancelScheduledValues(now);
+          gainNode.gain.setValueAtTime(gainNode.gain.value, now);
+          gainNode.gain.linearRampToValueAtTime(0, now + fadeSeconds);
         }
-        node.disconnect();
+        if ('stop' in node && typeof (node as OscillatorNode).stop === 'function') {
+          (node as OscillatorNode).stop(now + fadeSeconds);
+        }
       } catch {
-        // ignore already stopped
+        // ignore already stopped or disconnected nodes
       }
     });
+
+    if (previousNodes.length > 0) {
+      window.setTimeout(() => {
+        previousNodes.forEach((node) => {
+          try {
+            node.disconnect();
+          } catch {
+            // ignore nodes already disconnected by the browser
+          }
+        });
+      }, Math.ceil(fadeSeconds * 1000) + 100);
+    }
+
     this.droneNodes = [];
     this.ambientNodes = [];
   }

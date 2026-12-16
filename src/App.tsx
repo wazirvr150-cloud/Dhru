@@ -8,7 +8,8 @@ import { JournalModal } from './game/ui/JournalModal';
 import { PauseAndSettingsModal } from './game/ui/PauseAndSettingsModal';
 import { EndingScreen } from './game/ui/EndingScreen';
 import { useGameStore } from './store/gameStore';
-import { inputState } from './game/input/inputState';
+import { inputState, resetInputState } from './game/input/inputState';
+import { GameErrorBoundary } from './game/ui/GameErrorBoundary';
 import { CHAPTERS } from './story/storyData';
 import { audioEngine } from './game/audio/AudioEngine';
 
@@ -37,6 +38,12 @@ export default function App() {
   // Global Keyboard & Mouse Controls
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      const isEditing = Boolean(
+        target?.closest('input, textarea, select, button, [contenteditable="true"]')
+      );
+      if (isEditing && e.code !== 'Escape') return;
+
       const store = useGameStore.getState();
 
       if (e.code === 'Escape') {
@@ -145,6 +152,31 @@ export default function App() {
       }
     };
 
+    const clearHeldControls = () => {
+      resetInputState();
+      document.exitPointerLock?.();
+    };
+
+    const onWindowBlur = () => {
+      clearHeldControls();
+      audioEngine.suspendForBackground();
+    };
+
+    const onVisibilityChange = () => {
+      if (document.visibilityState !== 'visible') {
+        clearHeldControls();
+        audioEngine.suspendForBackground();
+      }
+      // Audio is resumed by AudioEngine.unlock() on the next user gesture.
+    };
+
+    const onPointerLockChange = () => {
+      inputState.pointerLocked = document.pointerLockElement === canvasElRef.current;
+      if (!inputState.pointerLocked) {
+        inputState.draggingCamera = false;
+      }
+    };
+
     const onContextMenu = (e: MouseEvent) => {
       if ((e.target as HTMLElement)?.tagName === 'CANVAS') {
         e.preventDefault();
@@ -158,6 +190,9 @@ export default function App() {
     window.addEventListener('mouseup', onMouseUp);
     window.addEventListener('wheel', onWheel, { passive: true });
     window.addEventListener('contextmenu', onContextMenu);
+    window.addEventListener('blur', onWindowBlur);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+    document.addEventListener('pointerlockchange', onPointerLockChange);
 
     return () => {
       window.removeEventListener('keydown', onKeyDown);
@@ -167,16 +202,22 @@ export default function App() {
       window.removeEventListener('mouseup', onMouseUp);
       window.removeEventListener('wheel', onWheel);
       window.removeEventListener('contextmenu', onContextMenu);
+      window.removeEventListener('blur', onWindowBlur);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+      document.removeEventListener('pointerlockchange', onPointerLockChange);
+      resetInputState();
     };
   }, []);
 
   return (
     <div className="relative w-full h-full overflow-hidden bg-[#06080f]">
-      <GameWorld
-        onCanvasElement={(el) => {
-          canvasElRef.current = el;
-        }}
-      />
+      <GameErrorBoundary>
+        <GameWorld
+          onCanvasElement={(el) => {
+            canvasElRef.current = el;
+          }}
+        />
+      </GameErrorBoundary>
 
       <MainMenu />
       <GameHUD />

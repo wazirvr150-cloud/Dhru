@@ -167,3 +167,30 @@ export function resetPlayerRuntime(x: number, y: number, z: number, yaw = 0) {
   playerRuntime.detectedByGuard = false;
   playerRuntime.respawnPoint = { x, y: y + 0.5, z };
 }
+
+
+// Clear every held control when the browser loses focus or the document is
+// backgrounded. This prevents stuck movement, attacks, camera drag and touch
+// input when the browser does not deliver matching keyup/mouseup events.
+export function resetInputState() {
+  inputState.forward = false;
+  inputState.backward = false;
+  inputState.left = false;
+  inputState.right = false;
+  inputState.sprint = false;
+  inputState.jumpPressed = false;
+  inputState.interactPressed = false;
+  inputState.attackPressed = false;
+  inputState.heavyAttackPressed = false;
+  inputState.blockHeld = false;
+  inputState.blockJustPressed = false;
+  inputState.specialPressed = false;
+  inputState.lockOnPressed = false;
+  inputState.yawDelta = 0;
+  inputState.pitchDelta = 0;
+  inputState.zoomDelta = 0;
+  inputState.pointerLocked = false;
+  inputState.draggingCamera = false;
+  inputState.touchMoveX = 0;
+  inputState.touchMoveY = 0;
+}

@@ -46,3 +46,47 @@ The local execution sandbox could not resolve `registry.npmjs.org` (DNS `EAI_AGA
 ## Safety and delivery
 
 All edits are on `chore/aaa-quality-upgrades`. The `main` branch is not modified by this work.
+## 90% production target – measurable work packages
+
+The 90% figure is a target for perceived presentation quality, not a guarantee or an industry certification. It requires authored assets and human playtesting in addition to code changes.
+
+### Character acceptance gate
+
+- Every hero / speaking NPC has a licensed, rigged GLB with a consistent scale and forward axis.
+- Character GLBs contain a skinned mesh, a non-empty skeleton, and animation clips. The runtime now rejects assets that fail these checks and keeps the procedural fallback visible.
+- Required animation coverage: idle, walk, run, sprint, jump/fall/land, light/heavy attacks, block/parry/dodge, hit/stagger, and story-specific gestures where relevant.
+- Check skin weights, root orientation, foot contact, clip loop seams, weapon grip, facial rig and LODs in-engine.
+
+### Environment acceptance gate
+
+- Each chapter receives one authored hero vista, a coherent modular environment kit, PBR material set, readable navigation landmarks, and atmospheric VFX.
+- Avoid repeating obvious procedural primitives as hero architecture; reserve them for background dressing and collision proxies.
+- Validate light/shadow quality and exposure at gameplay camera height, not only in editor screenshots.
+
+### Performance and gameplay acceptance gate
+
+- Profile low / medium / high presets on representative integrated and discrete GPUs.
+- Target stable frame pacing (not only peak FPS), no repeated shader compilation stalls during a chapter, no memory growth across chapter transitions, and no console errors.
+- Playtest every chapter from a fresh save and a continued save; verify checkpoints, puzzle completion, boss states, and ending progression.
+- Capture before/after screenshots and short gameplay recordings from the same camera positions for visual comparison.
+
+### Honest current status
+
+The new GLB validator improves reliability but does not increase visual fidelity by itself. With the current manifest empty, the character system still uses procedural fallbacks. Reaching the target depends on importing and reviewing the actual licensed art assets and on repeatable in-game visual QA.
+
+
+## Runtime resilience improvements
+
+- Browser blur and hidden-tab transitions clear all held keyboard, mouse, pointer-lock, and touch controls to prevent stuck movement or combat input.
+- Browser backgrounding suspends the Web Audio context. Audio resumes through the next explicit user gesture, following browser autoplay restrictions.
+- Keyboard shortcuts are ignored while a user is interacting with form controls or focused buttons, except Escape.
+- A React error boundary now isolates renderer failures and provides retry / page reload recovery actions while preserving browser-local saves.
+
+These changes improve stability and recoverability; they do not substitute for browser/device playtesting.
+
+
+## Sound and VFX findings
+
+- Realm changes now fade the previous procedural drone and ambient layer before stopping their nodes, avoiding abrupt music/ambience cut-offs.
+- Combat spark position buffers are uploaded only while the burst is active and on the final expiration frame; they no longer send an unchanged buffer to the GPU indefinitely after the first combat hit.
+- Dialogue currently triggers a short emotional audio cue. It does not yet contain recorded character voice performances or lip-synced dialogue. Add licensed/commissioned voice assets before marking the voice-acting pillar complete.
