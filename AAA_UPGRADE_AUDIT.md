@@ -83,3 +83,10 @@ The new GLB validator improves reliability but does not increase visual fidelity
 - A React error boundary now isolates renderer failures and provides retry / page reload recovery actions while preserving browser-local saves.
 
 These changes improve stability and recoverability; they do not substitute for browser/device playtesting.
+
+
+## Sound and VFX findings
+
+- Realm changes now fade the previous procedural drone and ambient layer before stopping their nodes, avoiding abrupt music/ambience cut-offs.
+- Combat spark position buffers are uploaded only while the burst is active and on the final expiration frame; they no longer send an unchanged buffer to the GPU indefinitely after the first combat hit.
+- Dialogue currently triggers a short emotional audio cue. It does not yet contain recorded character voice performances or lip-synced dialogue. Add licensed/commissioned voice assets before marking the voice-acting pillar complete.

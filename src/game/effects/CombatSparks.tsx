@@ -20,6 +20,7 @@ export const CombatSparks: React.FC = () => {
   const pointsRef = useRef<THREE.Points>(null);
   const lockRingRef = useRef<THREE.Mesh>(null);
   const lastEventIdRef = useRef(0);
+  const hadActiveParticlesRef = useRef(false);
 
   const particles = useMemo<SparkParticle[]>(
     () =>
@@ -86,22 +87,30 @@ export const CombatSparks: React.FC = () => {
       for (let i = 0; i < SPARK_COUNT; i++) {
         const p = particles[i];
         if (p.life > 0) {
-          anyAlive = true;
-          p.life -= dt;
-          p.vy -= 14 * dt;
-          p.x += p.vx * dt;
-          p.y += p.vy * dt;
-          p.z += p.vz * dt;
-          arr[i * 3] = p.x;
-          arr[i * 3 + 1] = p.y;
-          arr[i * 3 + 2] = p.z;
+          p.life = Math.max(0, p.life - dt);
+          if (p.life > 0) {
+            anyAlive = true;
+            p.vy -= 14 * dt;
+            p.x += p.vx * dt;
+            p.y += p.vy * dt;
+            p.z += p.vz * dt;
+            arr[i * 3] = p.x;
+            arr[i * 3 + 1] = p.y;
+            arr[i * 3 + 2] = p.z;
+          } else {
+            arr[i * 3 + 1] = -50;
+          }
         } else {
           arr[i * 3 + 1] = -50;
         }
       }
-      if (anyAlive || lastEventIdRef.current > 0) {
+
+      // Upload the dynamic buffer only while particles are active or on the
+      // final frame needed to hide the particles that just expired.
+      if (anyAlive || hadActiveParticlesRef.current) {
         attr.needsUpdate = true;
       }
+      hadActiveParticlesRef.current = anyAlive;
     }
 
     // Lock-on target reticle ring
