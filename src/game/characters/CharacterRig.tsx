@@ -887,11 +887,11 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
           </mesh>
           {characterId === 'dhruvendra' && outfit === 'prince' && (
             <>
-              <mesh position={[0, 0.044, 0]}>
+              <mesh position={[0, 0.044, 0]} rotation={[Math.PI / 2, 0, 0]}>
                 <torusGeometry args={[0.181, 0.0045, 8, 40]} />
                 <meshStandardMaterial color="#e9c66d" roughness={0.3} metalness={0.88} />
               </mesh>
-              <mesh position={[0, -0.044, 0]}>
+              <mesh position={[0, -0.044, 0]} rotation={[Math.PI / 2, 0, 0]}>
                 <torusGeometry args={[0.184, 0.004, 8, 40]} />
                 <meshStandardMaterial color="#b98b3e" roughness={0.34} metalness={0.86} />
               </mesh>
@@ -1124,7 +1124,7 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
                     />
                     <meshStandardMaterial color="#d9b45e" metalness={0.72} roughness={0.32} />
                   </mesh>
-                  <mesh position={[0, -0.425, -0.058]}>
+                  <mesh position={[0, -0.425, -0.058]} rotation={[Math.PI / 2, 0, 0]}>
                     <torusGeometry args={[0.18, 0.0045, 6, 36]} />
                     <meshStandardMaterial color="#b98b3e" metalness={0.75} roughness={0.35} />
                   </mesh>
@@ -1257,15 +1257,15 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
               {/* Dhruvendra's Prince Royal Circlet with Ruby Gem */}
               {characterId === 'dhruvendra' && outfit === 'prince' && (
                 <group position={[0, 0.245, 0]}>
-                  <mesh>
-                    <torusGeometry args={[0.142, 0.015, 8, 24]} />
+                  <mesh rotation={[Math.PI / 2, 0, 0]}>
+                    <torusGeometry args={[0.142, 0.015, 8, 32]} />
                     <meshStandardMaterial color="#e8be53" metalness={0.92} roughness={0.16} />
                   </mesh>
                   <mesh position={[0, 0.01, 0.145]}>
                     <octahedronGeometry args={[0.022, 1]} />
                     <meshStandardMaterial color="#c92b33" emissive="#660d12" emissiveIntensity={0.6} roughness={0.12} metalness={0.3} />
                   </mesh>
-                  <mesh position={[0, -0.02, 0.0]}>
+                  <mesh position={[0, -0.02, 0.0]} rotation={[Math.PI / 2, 0, 0]}>
                     <torusGeometry args={[0.142, 0.0045, 8, 40]} />
                     <meshStandardMaterial color="#b88c42" metalness={0.9} roughness={0.26} />
                   </mesh>
