@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { useFrame, useThree } from '@react-three/fiber';
 import { useRapier } from '@react-three/rapier';
+import type { RapierRigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { inputState, playerRuntime } from '../input/inputState';
 import { useGameStore } from '../../store/gameStore';
@@ -10,7 +11,11 @@ const _lookTarget = new THREE.Vector3();
 const _rayDir = new THREE.Vector3();
 const _shotOffset = new THREE.Vector3();
 
-export const ThirdPersonCamera: React.FC = () => {
+interface ThirdPersonCameraProps {
+  playerRigidBodyRef: React.RefObject<RapierRigidBody | null>;
+}
+
+export const ThirdPersonCamera: React.FC<ThirdPersonCameraProps> = ({ playerRigidBodyRef }) => {
   const { camera } = useThree();
   const { world, rapier } = useRapier();
 
@@ -155,9 +160,21 @@ export const ThirdPersonCamera: React.FC = () => {
         { x: _lookTarget.x, y: _lookTarget.y, z: _lookTarget.z },
         { x: _rayDir.x, y: _rayDir.y, z: _rayDir.z }
       );
-      const hit = world.castRay(camRay, maxDist, true);
-      if (hit && hit.timeOfImpact < maxDist && hit.timeOfImpact > 0.7) {
-        _idealPos.copy(_lookTarget).addScaledVector(_rayDir, hit.timeOfImpact - 0.35);
+      // Exclude Dhruvendra's own rigid body so the ray can still detect walls
+      // behind the player capsule instead of stopping at a self-hit.
+      const hit = world.castRay(
+        camRay,
+        maxDist,
+        true,
+        undefined,
+        undefined,
+        undefined,
+        playerRigidBodyRef.current ?? undefined
+      );
+      if (hit && hit.timeOfImpact < maxDist) {
+        // Keep a small clearance from obstacles, including very close walls.
+        const safeDistance = Math.max(0.15, hit.timeOfImpact - 0.3);
+        _idealPos.copy(_lookTarget).addScaledVector(_rayDir, Math.min(maxDist, safeDistance));
       }
     }
 

@@ -19,10 +19,11 @@ Base: `main`
 
 `public/models/manifest.json` currently has all 12 character GLB slots set to `null`, and all 4 prop slots set to `null`. The game therefore uses its procedural character/prop fallbacks. The repository does not currently contain a production library of authored character GLBs in the inspected model folder. A code-only change cannot create professional sculpted meshes, motion-captured animation, or authored cinematic audio.
 
-## Code issue corrected in this branch
+## Code issues corrected in this branch
 
 - `GltfModelSlot` now clears a previous cloned model and stale animation actions when the slot key changes.
 - Missing requested animation clips no longer fall through to an arbitrary first clip (which could be an attack or other inappropriate animation); the loader only uses a named idle clip as a fallback.
+- The third-person camera ray now excludes the player's own Rapier rigid body, allowing the query to detect walls behind the character collider. The camera also applies a minimum clearance when an obstacle is very close.
 
 ## Dependency and build verification
 

@@ -15,6 +15,7 @@ interface PlayerControllerProps {
   surfaceType?: 'marble' | 'stone' | 'sand' | 'wood' | 'forest';
   allowCombat?: boolean;
   hidePlayer?: boolean;
+  playerRigidBodyRef: React.RefObject<RapierRigidBody | null>;
 }
 
 const _moveDir = new THREE.Vector3();
@@ -27,8 +28,9 @@ export const PlayerController: React.FC<PlayerControllerProps> = ({
   surfaceType = 'marble',
   allowCombat = false,
   hidePlayer = false,
+  playerRigidBodyRef,
 }) => {
-  const rbRef = useRef<RapierRigidBody>(null);
+  const rbRef = playerRigidBodyRef;
   const visualGroupRef = useRef<THREE.Group>(null);
   const { world, rapier } = useRapier();
 

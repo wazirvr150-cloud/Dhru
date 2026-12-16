@@ -1,6 +1,7 @@
-import React, { Suspense, useEffect, useMemo } from 'react';
+import React, { Suspense, useEffect, useMemo, useRef } from 'react';
 import { Canvas, useFrame } from '@react-three/fiber';
 import { Physics } from '@react-three/rapier';
+import type { RapierRigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
 import { useGameStore } from '../../store/gameStore';
 import { isSoftwareWebGL } from '../materials/proceduralTextures';
@@ -112,6 +113,7 @@ export const GameWorld: React.FC<{ onCanvasElement?: (el: HTMLCanvasElement) => 
   const currentChapter = useGameStore((s) => s.currentChapter);
   const currentStage = useGameStore((s) => s.currentStage);
   const settings = useGameStore((s) => s.settings);
+  const playerRigidBodyRef = useRef<RapierRigidBody | null>(null);
 
   const softwareGl = useMemo(() => isSoftwareWebGL(), []);
   const dpr = useMemo(() => {
@@ -157,8 +159,9 @@ export const GameWorld: React.FC<{ onCanvasElement?: (el: HTMLCanvasElement) => 
             <MenuBackdropScene />
           ) : (
             <Physics gravity={[0, -22, 0]} key={`${currentChapter}-${currentStage}`}>
-              <ThirdPersonCamera />
+              <ThirdPersonCamera playerRigidBodyRef={playerRigidBodyRef} />
               <PlayerController
+                playerRigidBodyRef={playerRigidBodyRef}
                 spawnPosition={spawn.pos}
                 spawnYaw={spawn.yaw}
                 surfaceType={spawn.surface}
