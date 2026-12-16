@@ -1,7 +1,7 @@
 # Dhruvendra AAA Upgrade – Repository Audit
 
 Repository: `wazirvr150-cloud/Dhru`
-Target branch: `chore/aaa-quality-upgrades`
+Current target branch: `main`
 Base: `main`
 
 ## Confirmed project structure
@@ -19,7 +19,7 @@ Base: `main`
 
 `public/models/manifest.json` currently has all 12 character GLB slots set to `null`, and all 4 prop slots set to `null`. The game therefore uses its procedural character/prop fallbacks. The repository does not currently contain a production library of authored character GLBs in the inspected model folder. A code-only change cannot create professional sculpted meshes, motion-captured animation, or authored cinematic audio.
 
-## Code issues corrected in this branch
+## Stability improvements already merged to main
 
 - `GltfModelSlot` now clears a previous cloned model and stale animation actions when the slot key changes.
 - Missing requested animation clips no longer fall through to an arbitrary first clip (which could be an attack or other inappropriate animation); the loader only uses a named idle clip as a fallback.
@@ -45,7 +45,7 @@ The local execution sandbox could not resolve `registry.npmjs.org` (DNS `EAI_AGA
 
 ## Safety and delivery
 
-All edits are on `chore/aaa-quality-upgrades`. The `main` branch is not modified by this work.
+The stability work listed above is already present on `main`. Follow-up quality changes are developed on short-lived pull-request branches and merged after CI checks pass.
 ## 90% production target – measurable work packages
 
 The 90% figure is a target for perceived presentation quality, not a guarantee or an industry certification. It requires authored assets and human playtesting in addition to code changes.
@@ -90,3 +90,27 @@ These changes improve stability and recoverability; they do not substitute for b
 - Realm changes now fade the previous procedural drone and ambient layer before stopping their nodes, avoiding abrupt music/ambience cut-offs.
 - Combat spark position buffers are uploaded only while the burst is active and on the final expiration frame; they no longer send an unchanged buffer to the GPU indefinitely after the first combat hit.
 - Dialogue currently triggers a short emotional audio cue. It does not yet contain recorded character voice performances or lip-synced dialogue. Add licensed/commissioned voice assets before marking the voice-acting pillar complete.
+
+
+## Latest browser QA – December 16, 2026
+
+A live browser smoke test was run against the deployed public site:
+
+- WebGL 2 initialized on the diagnostics page at a 914 × 554 canvas size.
+- Bare React Three Fiber rendering sustained approximately 61 reported frames per second during the observation window.
+- The procedural character preview rendered at approximately 17 reported frames per second; this is a reason to profile character complexity on target hardware rather than assume a universal performance level.
+- The environment hook test rendered at approximately 61 reported frames per second. The production environment hook is currently a no-op because image-based lighting remains disabled.
+- The public title screen displayed the 3D character, circular arena, and particle effects.
+- No persistent renderer-recovery overlay or visible console error was observed during this run.
+- The run did not reach the prologue or Chapter 01. The menu actions did not yet expose stable DOM identifiers for browser automation, so gameplay-scene verification remains open.
+
+The follow-up quality branch adds stable accessible identifiers to the menu actions and adds a dedicated post-processing isolation mode to `?rendererDiagnostic=1`. The new post-processing mode still needs a browser run after deployment.
+
+## Current production gates
+
+- Populate the 12 character and 4 prop slots with licensed, production-ready GLB assets, then verify each model and its animation coverage in the review studio.
+- Add authored environment and material assets where procedural geometry is currently being used as hero art.
+- Run a full chapter-by-chapter gameplay pass, including puzzles, combat, checkpoints, transitions, and save/continue.
+- Profile the procedural character at realistic gameplay scale on representative low-, mid-, and high-tier devices.
+- Verify post-processing independently before treating the high/ultra graphics presets as fully validated.
+- Verify that the latest `main` commit is actually deployed by Render; repository configuration and GitHub CI success alone do not prove that a live deployment has completed.
