@@ -22,6 +22,13 @@ This first pass is limited to Dhruvendra's existing procedural character rig and
 - Added gold edge piping to the prince cloak panels.
 - Preserved existing character ID, animation state, weapon, camera and collision interfaces.
 
+## Follow-up procedural fabric pass — 16 December 2026
+
+- Added a shared radial-pleat deformation pass to robe and tunic skirt meshes so folds read in the silhouette and catch studio lighting.
+- Increased skirt radial subdivisions to support the fold profile without adding per-frame geometry work.
+- Added a restrained antique-gold hem ring to Dhruvendra's prince outfit for costume continuity.
+- Pleat geometry is generated once in the existing shared geometry cache; animation updates do not recalculate the cloth mesh.
+
 ## Not yet complete
 
 The game still uses the original procedural Three.js character geometry. This is a visual identity / silhouette refinement, not a professionally sculpted production GLB, mocap animation set, facial rig, or photoreal PBR asset. No third-party character model has been added in this milestone. A generic superhero asset was rejected as a poor art-direction match for the prince.
