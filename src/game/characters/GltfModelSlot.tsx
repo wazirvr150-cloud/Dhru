@@ -89,6 +89,26 @@ export const GltfModelSlot: React.FC<GltfModelSlotProps> = ({ slotKey, animState
         path,
         (gltf) => {
           if (cancelled) return;
+
+          // Character slots must contain a real skeletal rig and at least one
+          // animation clip. Invalid assets fall back to the built-in rig.
+          let hasSkinnedMesh = false;
+          let hasBones = false;
+          gltf.scene.traverse((obj) => {
+            if ((obj as THREE.SkinnedMesh).isSkinnedMesh) {
+              hasSkinnedMesh = true;
+              const mesh = obj as THREE.SkinnedMesh;
+              hasBones = hasBones || mesh.skeleton.bones.length > 0;
+            }
+          });
+
+          if (!hasSkinnedMesh || !hasBones || gltf.animations.length === 0) {
+            console.warn(
+              `[Dhruvendra] Ignoring character asset "${slotKey}": expected a skinned mesh, bones, and animation clips. Using procedural fallback.`
+            );
+            return;
+          }
+
           const cloned = cloneSkeleton(gltf.scene);
           cloned.traverse((obj) => {
             if ((obj as THREE.Mesh).isMesh) {
@@ -108,8 +128,9 @@ export const GltfModelSlot: React.FC<GltfModelSlotProps> = ({ slotKey, animState
           setLoadedScene(cloned);
         },
         undefined,
-        () => {
-          // Gracefully keep procedural rig if optional GLB fails to parse
+        (error) => {
+          // Optional asset failures must never break chapter loading.
+          console.warn(`[Dhruvendra] Failed to load character asset "${slotKey}". Using procedural fallback.`, error);
         }
       );
     });

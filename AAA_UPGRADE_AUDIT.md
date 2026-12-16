@@ -46,3 +46,30 @@ The local execution sandbox could not resolve `registry.npmjs.org` (DNS `EAI_AGA
 ## Safety and delivery
 
 All edits are on `chore/aaa-quality-upgrades`. The `main` branch is not modified by this work.
+## 90% production target – measurable work packages
+
+The 90% figure is a target for perceived presentation quality, not a guarantee or an industry certification. It requires authored assets and human playtesting in addition to code changes.
+
+### Character acceptance gate
+
+- Every hero / speaking NPC has a licensed, rigged GLB with a consistent scale and forward axis.
+- Character GLBs contain a skinned mesh, a non-empty skeleton, and animation clips. The runtime now rejects assets that fail these checks and keeps the procedural fallback visible.
+- Required animation coverage: idle, walk, run, sprint, jump/fall/land, light/heavy attacks, block/parry/dodge, hit/stagger, and story-specific gestures where relevant.
+- Check skin weights, root orientation, foot contact, clip loop seams, weapon grip, facial rig and LODs in-engine.
+
+### Environment acceptance gate
+
+- Each chapter receives one authored hero vista, a coherent modular environment kit, PBR material set, readable navigation landmarks, and atmospheric VFX.
+- Avoid repeating obvious procedural primitives as hero architecture; reserve them for background dressing and collision proxies.
+- Validate light/shadow quality and exposure at gameplay camera height, not only in editor screenshots.
+
+### Performance and gameplay acceptance gate
+
+- Profile low / medium / high presets on representative integrated and discrete GPUs.
+- Target stable frame pacing (not only peak FPS), no repeated shader compilation stalls during a chapter, no memory growth across chapter transitions, and no console errors.
+- Playtest every chapter from a fresh save and a continued save; verify checkpoints, puzzle completion, boss states, and ending progression.
+- Capture before/after screenshots and short gameplay recordings from the same camera positions for visual comparison.
+
+### Honest current status
+
+The new GLB validator improves reliability but does not increase visual fidelity by itself. With the current manifest empty, the character system still uses procedural fallbacks. Reaching the target depends on importing and reviewing the actual licensed art assets and on repeatable in-game visual QA.
