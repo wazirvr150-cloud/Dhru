@@ -249,6 +249,41 @@ interface CharacterGeos {
 
 let cachedGeos: CharacterGeos | null = null;
 
+/**
+ * Adds low-amplitude radial folds to shared lathed cloth meshes.
+ * Geometry is deformed once during cache creation, never per frame.
+ */
+function addRadialClothPleats(
+  geometry: THREE.LatheGeometry,
+  foldCount: number,
+  amplitude: number,
+  topY: number,
+  hemY: number
+): void {
+  const positions = geometry.attributes.position as THREE.BufferAttribute;
+  const verticalRange = Math.max(0.001, topY - hemY);
+
+  for (let index = 0; index < positions.count; index++) {
+    const x = positions.getX(index);
+    const y = positions.getY(index);
+    const z = positions.getZ(index);
+    const radius = Math.hypot(x, z);
+    if (radius < 0.0001) continue;
+
+    const angle = Math.atan2(z, x);
+    const depth = THREE.MathUtils.clamp((topY - y) / verticalRange, 0, 1);
+    const foldEnvelope = THREE.MathUtils.smoothstep(depth, 0.06, 0.48);
+    const fold = Math.cos(angle * foldCount);
+    const adjustedRadius = radius * (1 + fold * amplitude * foldEnvelope);
+    const scale = adjustedRadius / radius;
+
+    positions.setXYZ(index, x * scale, y, z * scale);
+  }
+
+  positions.needsUpdate = true;
+  geometry.computeVertexNormals();
+}
+
 function getCharacterGeos(): CharacterGeos {
   if (cachedGeos) return cachedGeos;
 
@@ -327,8 +362,9 @@ function getCharacterGeos(): CharacterGeos {
       new THREE.Vector2(0.21, -0.12),
       new THREE.Vector2(0.18, 0.02),
     ],
-    28
+    64
   );
+  addRadialClothPleats(robeSkirt, 16, 0.032, 0.02, -0.86);
 
   // Shorter royal/warrior dhoti/achkan skirt flare
   const tunicSkirt = new THREE.LatheGeometry(
@@ -337,8 +373,9 @@ function getCharacterGeos(): CharacterGeos {
       new THREE.Vector2(0.22, -0.18),
       new THREE.Vector2(0.19, 0.02),
     ],
-    28
+    64
   );
+  addRadialClothPleats(tunicSkirt, 12, 0.038, 0.02, -0.34);
 
   // Tapered flowing cape panels (wider at hem)
   const capeCenter = new THREE.PlaneGeometry(0.42, 0.92, 4, 8);
@@ -910,14 +947,22 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
 
           {/* Lower Tunic / Dhoti Flare when not wearing full robe */}
           {!isRobe && (
-            <mesh castShadow receiveShadow geometry={geos.tunicSkirt} position={[0, 0.02, 0]}>
-              <meshStandardMaterial
-                color={characterId === 'dhruvendra' && outfit === 'prince' ? palette.primaryCloth : palette.cloak}
-                roughness={palette.roughness + 0.08}
-                metalness={0.05}
-                side={THREE.DoubleSide}
-              />
-            </mesh>
+            <>
+              <mesh castShadow receiveShadow geometry={geos.tunicSkirt} position={[0, 0.02, 0]}>
+                <meshStandardMaterial
+                  color={characterId === 'dhruvendra' && outfit === 'prince' ? palette.primaryCloth : palette.cloak}
+                  roughness={palette.roughness + 0.08}
+                  metalness={0.05}
+                  side={THREE.DoubleSide}
+                />
+              </mesh>
+              {characterId === 'dhruvendra' && outfit === 'prince' && (
+                <mesh castShadow position={[0, -0.326, 0]} rotation={[Math.PI / 2, 0, 0]}>
+                  <torusGeometry args={[0.239, 0.0045, 6, 64]} />
+                  <meshStandardMaterial color="#d9b45e" metalness={0.78} roughness={0.3} />
+                </mesh>
+              )}
+            </>
           )}
 
           {/* Torso & Sculpted Chest */}
