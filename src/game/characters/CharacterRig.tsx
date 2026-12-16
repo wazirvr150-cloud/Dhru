@@ -262,7 +262,7 @@ function getCharacterGeos(): CharacterGeos {
       new THREE.Vector2(0.21, 0.44),
       new THREE.Vector2(0.09, 0.49),
     ],
-    16
+    32
   );
 
   // Muscular hero/warrior torso (Veerath / Flame Warden)
@@ -275,7 +275,7 @@ function getCharacterGeos(): CharacterGeos {
       new THREE.Vector2(0.245, 0.45),
       new THREE.Vector2(0.105, 0.50),
     ],
-    16
+    32
   );
 
   const upperArm = new THREE.LatheGeometry(
@@ -285,7 +285,7 @@ function getCharacterGeos(): CharacterGeos {
       new THREE.Vector2(0.064, -0.05),
       new THREE.Vector2(0.055, 0.02),
     ],
-    12
+    20
   );
 
   const forearm = new THREE.LatheGeometry(
@@ -295,27 +295,27 @@ function getCharacterGeos(): CharacterGeos {
       new THREE.Vector2(0.048, -0.02),
       new THREE.Vector2(0.042, 0.01),
     ],
-    12
+    20
   );
 
-  const thigh = new THREE.LatheGeometry(
+  const forearm segments = new THREE.LatheGeometry(
     [
       new THREE.Vector2(0.056, -0.40),
       new THREE.Vector2(0.072, -0.22),
       new THREE.Vector2(0.084, -0.06),
       new THREE.Vector2(0.072, 0.02),
     ],
-    12
+    20
   );
 
-  const shin = new THREE.LatheGeometry(
+  const thigh segments = new THREE.LatheGeometry(
     [
       new THREE.Vector2(0.038, -0.40),
       new THREE.Vector2(0.048, -0.24),
       new THREE.Vector2(0.058, -0.10),
       new THREE.Vector2(0.052, 0.01),
     ],
-    12
+    20
   );
 
   // Pleated full-length robe / saree skirt
@@ -327,7 +327,7 @@ function getCharacterGeos(): CharacterGeos {
       new THREE.Vector2(0.21, -0.12),
       new THREE.Vector2(0.18, 0.02),
     ],
-    18
+    28
   );
 
   // Shorter royal/warrior dhoti/achkan skirt flare
@@ -337,7 +337,7 @@ function getCharacterGeos(): CharacterGeos {
       new THREE.Vector2(0.22, -0.18),
       new THREE.Vector2(0.19, 0.02),
     ],
-    16
+    28
   );
 
   // Tapered flowing cape panels (wider at hem)
@@ -882,13 +882,31 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
         <group ref={pelvisRef} position={[0, 0.92, 0]}>
           {/* Stitched Waist Belt & Metal Buckle */}
           <mesh castShadow receiveShadow position={[0, 0, 0]}>
-            <cylinderGeometry args={[0.175, 0.19, 0.13, 14]} />
+            <cylinderGeometry args={[0.175, 0.19, 0.13, 32]} />
             <meshStandardMaterial color={palette.secondaryCloth} roughness={0.62} metalness={0.18} />
           </mesh>
+          {characterId === 'dhruvendra' && outfit === 'prince' && (
+            <>
+              <mesh position={[0, 0.044, 0]}>
+                <torusGeometry args={[0.181, 0.0045, 8, 40]} />
+                <meshStandardMaterial color="#e9c66d" roughness={0.3} metalness={0.88} />
+              </mesh>
+              <mesh position={[0, -0.044, 0]}>
+                <torusGeometry args={[0.184, 0.004, 8, 40]} />
+                <meshStandardMaterial color="#b98b3e" roughness={0.34} metalness={0.86} />
+              </mesh>
+            </>
+          )}
           <mesh castShadow position={[0, 0.005, 0.185]}>
             <boxGeometry args={[0.085, 0.075, 0.025]} />
             <meshStandardMaterial color={palette.accentMetal} roughness={0.24} metalness={0.86} />
           </mesh>
+          {characterId === 'dhruvendra' && outfit === 'prince' && (
+            <mesh castShadow position={[0, 0.006, 0.204]}>
+              <octahedronGeometry args={[0.014, 1]} />
+              <meshStandardMaterial color="#a92a38" metalness={0.28} roughness={0.16} emissive="#4c0c17" emissiveIntensity={0.35} />
+            </mesh>
+          )}
 
           {/* Lower Tunic / Dhoti Flare when not wearing full robe */}
           {!isRobe && (
@@ -929,6 +947,33 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
               />
             </mesh>
 
+            {characterId === 'dhruvendra' && outfit === 'prince' && (
+              <group position={[0, 0.29, 0.218]}>
+                <mesh>
+                  <torusGeometry args={[0.061, 0.0055, 8, 40]} />
+                  <meshStandardMaterial color="#e8bf5d" metalness={0.9} roughness={0.22} />
+                </mesh>
+                {Array.from({ length: 5 }, (_, index) => {
+                  const angle = (index / 5) * Math.PI * 2 - Math.PI / 2;
+                  return (
+                    <mesh
+                      key={index}
+                      position={[Math.cos(angle) * 0.034, Math.sin(angle) * 0.034, 0.004]}
+                      rotation={[0, 0, angle]}
+                      scale={[0.72, 1.15, 0.42]}
+                    >
+                      <sphereGeometry args={[0.021, 16, 12]} />
+                      <meshStandardMaterial color="#e2b65a" metalness={0.72} roughness={0.3} />
+                    </mesh>
+                  );
+                })}
+                <mesh position={[0, 0, 0.012]}>
+                  <octahedronGeometry args={[0.018, 1]} />
+                  <meshStandardMaterial color="#a92435" metalness={0.3} roughness={0.14} emissive="#4e0b18" emissiveIntensity={0.35} />
+                </mesh>
+              </group>
+            )}
+
             {/* Dhruvendra Traveler Cross-Chest Leather Baldric */}
             {characterId === 'dhruvendra' && outfit === 'traveler' && (
               <mesh castShadow position={[0, 0.25, 0.02]} rotation={[0, 0, 0.62]}>
@@ -968,6 +1013,18 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
                     emissiveIntensity={isFlameWarden ? 0.9 : 0}
                   />
                 </mesh>
+                {characterId === 'dhruvendra' && outfit === 'prince' && (
+                  <>
+                    <mesh position={[-0.275, 0.43, 0.086]}>
+                      <sphereGeometry args={[0.014, 14, 12]} />
+                      <meshStandardMaterial color="#a92a38" metalness={0.28} roughness={0.16} />
+                    </mesh>
+                    <mesh position={[0.275, 0.43, 0.086]}>
+                      <sphereGeometry args={[0.014, 14, 12]} />
+                      <meshStandardMaterial color="#a92a38" metalness={0.28} roughness={0.16} />
+                    </mesh>
+                  </>
+                )}
               </>
             )}
 
@@ -1013,6 +1070,13 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
               </mesh>
             )}
 
+            {characterId === 'dhruvendra' && outfit === 'prince' && (
+              <mesh position={[0, 0.455, 0.018]} rotation={[Math.PI / 2, 0, 0]}>
+                <torusGeometry args={[0.087, 0.006, 8, 36]} />
+                <meshStandardMaterial color="#d9b45e" metalness={0.82} roughness={0.28} />
+              </mesh>
+            )}
+
             {/* Multi-Panel Flowing Cloak / Shawl */}
             <group position={[0, 0.44, -0.18]}>
               <mesh ref={cloakCenterRef} castShadow geometry={geos.capeCenter}>
@@ -1024,6 +1088,48 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
               <mesh ref={cloakRightRef} castShadow geometry={geos.capeSide} position={[0.17, -0.02, 0.02]} rotation={[0, -0.15, -0.08]}>
                 <meshStandardMaterial color={palette.cloak} roughness={0.78} side={THREE.DoubleSide} />
               </mesh>
+              {characterId === 'dhruvendra' && outfit === 'prince' && (
+                <>
+                  <mesh>
+                    <tubeGeometry
+                      args={[
+                        new THREE.CatmullRomCurve3([
+                          new THREE.Vector3(-0.14, 0.4, -0.036),
+                          new THREE.Vector3(-0.16, 0.12, -0.068),
+                          new THREE.Vector3(-0.2, -0.16, -0.08),
+                          new THREE.Vector3(-0.26, -0.43, -0.06),
+                        ]),
+                        32,
+                        0.005,
+                        6,
+                        false,
+                      ]}
+                    />
+                    <meshStandardMaterial color="#d9b45e" metalness={0.72} roughness={0.32} />
+                  </mesh>
+                  <mesh>
+                    <tubeGeometry
+                      args={[
+                        new THREE.CatmullRomCurve3([
+                          new THREE.Vector3(0.14, 0.4, -0.036),
+                          new THREE.Vector3(0.16, 0.12, -0.068),
+                          new THREE.Vector3(0.2, -0.16, -0.08),
+                          new THREE.Vector3(0.26, -0.43, -0.06),
+                        ]),
+                        32,
+                        0.005,
+                        6,
+                        false,
+                      ]}
+                    />
+                    <meshStandardMaterial color="#d9b45e" metalness={0.72} roughness={0.32} />
+                  </mesh>
+                  <mesh position={[0, -0.425, -0.058]}>
+                    <torusGeometry args={[0.18, 0.0045, 6, 36]} />
+                    <meshStandardMaterial color="#b98b3e" metalness={0.75} roughness={0.35} />
+                  </mesh>
+                </>
+              )}
             </group>
 
             {/* Neck & Articulated Expressive Head */}
@@ -1035,7 +1141,7 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
 
               {/* Sculpted Cranium */}
               <mesh castShadow position={[0, 0.17, 0]} scale={[isFemale ? 0.94 : 1.0, 1.08, 1.02]}>
-                <sphereGeometry args={[0.138, 20, 18]} />
+                <sphereGeometry args={[0.138, 32, 28]} />
                 <meshStandardMaterial color={palette.skin} roughness={0.56} />
               </mesh>
 
@@ -1047,7 +1153,7 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
 
               {/* Ears */}
               <mesh position={[-0.134, 0.165, 0]} rotation={[0, -0.2, 0]}>
-                <sphereGeometry args={[0.024, 8, 8]} />
+                <sphereGeometry args={[0.024, 14, 12]} />
                 <meshStandardMaterial color={palette.skinShadow} roughness={0.62} />
               </mesh>
               <mesh position={[0.134, 0.165, 0]} rotation={[0, 0.2, 0]}>
@@ -1063,7 +1169,7 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
                   <group key={side} position={[x, 0.182, 0.118]}>
                     {/* Sclera */}
                     <mesh>
-                      <sphereGeometry args={[0.019, 10, 10]} />
+                      <sphereGeometry args={[0.019, 16, 14]} />
                       <meshStandardMaterial
                         color={isFlameWarden ? '#ffae33' : '#f4f1ea'}
                         emissive={isFlameWarden ? '#ff6a00' : '#000000'}
@@ -1074,15 +1180,21 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
                     {/* Iris */}
                     {!isFlameWarden && (
                       <mesh position={[0, 0, 0.014]}>
-                        <sphereGeometry args={[0.011, 8, 8]} />
+                        <sphereGeometry args={[0.011, 14, 12]} />
                         <meshStandardMaterial color={palette.iris} roughness={0.18} />
                       </mesh>
                     )}
                     {/* Pupil */}
                     {!isFlameWarden && (
                       <mesh position={[0, 0, 0.017]}>
-                        <sphereGeometry args={[0.006, 8, 8]} />
+                        <sphereGeometry args={[0.006, 12, 10]} />
                         <meshBasicMaterial color="#09090c" />
+                      </mesh>
+                    )}
+                    {!isFlameWarden && (
+                      <mesh position={[-0.004, 0.006, 0.022]}>
+                        <sphereGeometry args={[0.0032, 8, 8]} />
+                        <meshBasicMaterial color="#fffaf0" />
                       </mesh>
                     )}
                     {/* Upper Eyelid */}
@@ -1112,11 +1224,24 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
                 </mesh>
               </group>
 
+              {characterId === 'dhruvendra' && outfit !== 'traveler' && (
+                <group position={[0, 0.222, 0.139]}>
+                  <mesh>
+                    <capsuleGeometry args={[0.0045, 0.024, 5, 8]} />
+                    <meshStandardMaterial color="#a72d36" roughness={0.48} />
+                  </mesh>
+                  <mesh position={[0, 0.019, 0.002]}>
+                    <sphereGeometry args={[0.006, 10, 8]} />
+                    <meshStandardMaterial color="#e8c46b" metalness={0.5} roughness={0.28} />
+                  </mesh>
+                </group>
+              )}
+
               {/* Hair / Sage Beard / Royal Crown / Traveler Hood / Helm */}
               {characterId !== 'monk' && !isFlameWarden && (
                 <group>
                   <mesh castShadow position={[0, 0.215, -0.015]}>
-                    <sphereGeometry args={[0.146, 16, 14, 0, Math.PI * 2, 0, Math.PI * 0.62]} />
+                    <sphereGeometry args={[0.146, 28, 24, 0, Math.PI * 2, 0, Math.PI * 0.62]} />
                     <meshStandardMaterial color={palette.hair} roughness={0.72} />
                   </mesh>
                   {/* Back hair fall for Agnika / Meera / Malini */}
@@ -1137,8 +1262,39 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
                     <meshStandardMaterial color="#e8be53" metalness={0.92} roughness={0.16} />
                   </mesh>
                   <mesh position={[0, 0.01, 0.145]}>
-                    <octahedronGeometry args={[0.022, 0]} />
+                    <octahedronGeometry args={[0.022, 1]} />
                     <meshStandardMaterial color="#c92b33" emissive="#660d12" emissiveIntensity={0.6} roughness={0.12} metalness={0.3} />
+                  </mesh>
+                  <mesh position={[0, -0.02, 0.0]}>
+                    <torusGeometry args={[0.142, 0.0045, 8, 40]} />
+                    <meshStandardMaterial color="#b88c42" metalness={0.9} roughness={0.26} />
+                  </mesh>
+                  {[-1, 1].map((side) => (
+                    <mesh key={side} position={[side * 0.104, 0.012, 0.102]} rotation={[0, 0, side * 0.3]}>
+                      <octahedronGeometry args={[0.011, 1]} />
+                      <meshStandardMaterial color="#2c796d" metalness={0.55} roughness={0.22} />
+                    </mesh>
+                  ))}
+                </group>
+              )}
+
+              {characterId === 'dhruvendra' && outfit === 'prince' && (
+                <group position={[0.012, 0.255, -0.024]} rotation={[0, 0, -0.12]}>
+                  <mesh position={[0, 0.1, -0.012]} rotation={[0, 0, -0.08]} scale={[0.052, 0.17, 0.016]}>
+                    <sphereGeometry args={[1, 24, 20]} />
+                    <meshStandardMaterial color="#165f58" roughness={0.48} metalness={0.14} side={THREE.DoubleSide} />
+                  </mesh>
+                  <mesh position={[0, 0.19, 0.002]} scale={[0.038, 0.048, 0.012]}>
+                    <sphereGeometry args={[1, 20, 16]} />
+                    <meshStandardMaterial color="#216e98" roughness={0.3} metalness={0.24} />
+                  </mesh>
+                  <mesh position={[0, 0.193, 0.013]} scale={[0.019, 0.028, 0.008]}>
+                    <sphereGeometry args={[1, 16, 12]} />
+                    <meshStandardMaterial color="#d6b45e" metalness={0.82} roughness={0.22} />
+                  </mesh>
+                  <mesh position={[0, -0.005, 0]}>
+                    <cylinderGeometry args={[0.005, 0.007, 0.18, 10]} />
+                    <meshStandardMaterial color="#b88c42" metalness={0.84} roughness={0.3} />
                   </mesh>
                 </group>
               )}
@@ -1225,13 +1381,29 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
                 </mesh>
                 {/* Bracer / Cuff */}
                 <mesh castShadow position={[0, -0.17, 0]}>
-                  <cylinderGeometry args={[0.04, 0.036, 0.1, 10]} />
+                  <cylinderGeometry args={[0.04, 0.036, 0.1, 20]} />
                   <meshStandardMaterial
                     color={isArmored ? palette.accentMetal : palette.leather}
                     roughness={isArmored ? 0.28 : 0.72}
                     metalness={isArmored ? 0.8 : 0.1}
                   />
                 </mesh>
+                {characterId === 'dhruvendra' && outfit === 'prince' && (
+                  <>
+                    <mesh position={[0, -0.208, 0]} rotation={[Math.PI / 2, 0, 0]}>
+                      <torusGeometry args={[0.037, 0.0045, 8, 28]} />
+                      <meshStandardMaterial color="#e8c56b" metalness={0.88} roughness={0.24} />
+                    </mesh>
+                    <mesh position={[0, -0.132, 0]} rotation={[Math.PI / 2, 0, 0]}>
+                      <torusGeometry args={[0.039, 0.0035, 8, 28]} />
+                      <meshStandardMaterial color="#b88c42" metalness={0.86} roughness={0.28} />
+                    </mesh>
+                    <mesh position={[0, -0.17, 0.04]}>
+                      <sphereGeometry args={[0.007, 10, 8]} />
+                      <meshStandardMaterial color="#a72d36" roughness={0.2} metalness={0.28} />
+                    </mesh>
+                  </>
+                )}
                 <HandSculpt
                   skin={palette.skin}
                   gripping={animState === 'playFlute'}
@@ -1258,13 +1430,29 @@ export const CharacterRig: React.FC<CharacterRigProps> = ({
                   <meshStandardMaterial color={palette.skin} roughness={0.6} />
                 </mesh>
                 <mesh castShadow position={[0, -0.17, 0]}>
-                  <cylinderGeometry args={[0.04, 0.036, 0.1, 10]} />
+                  <cylinderGeometry args={[0.04, 0.036, 0.1, 20]} />
                   <meshStandardMaterial
                     color={isArmored ? palette.accentMetal : palette.leather}
                     roughness={isArmored ? 0.28 : 0.72}
                     metalness={isArmored ? 0.8 : 0.1}
                   />
                 </mesh>
+                {characterId === 'dhruvendra' && outfit === 'prince' && (
+                  <>
+                    <mesh position={[0, -0.208, 0]} rotation={[Math.PI / 2, 0, 0]}>
+                      <torusGeometry args={[0.037, 0.0045, 8, 28]} />
+                      <meshStandardMaterial color="#e8c56b" metalness={0.88} roughness={0.24} />
+                    </mesh>
+                    <mesh position={[0, -0.132, 0]} rotation={[Math.PI / 2, 0, 0]}>
+                      <torusGeometry args={[0.039, 0.0035, 8, 28]} />
+                      <meshStandardMaterial color="#b88c42" metalness={0.86} roughness={0.28} />
+                    </mesh>
+                    <mesh position={[0, -0.17, 0.04]}>
+                      <sphereGeometry args={[0.007, 10, 8]} />
+                      <meshStandardMaterial color="#a72d36" roughness={0.2} metalness={0.28} />
+                    </mesh>
+                  </>
+                )}
                 <HandSculpt
                   skin={palette.skin}
                   gripping={weapon !== 'none'}
