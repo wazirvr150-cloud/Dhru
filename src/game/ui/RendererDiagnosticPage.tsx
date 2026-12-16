@@ -53,7 +53,16 @@ const DiagnosticScene: React.FC<{
   useFrame((state) => {
     frameCountRef.current += 1;
     if (state.clock.elapsedTime - lastReportRef.current >= 1) {
-      onFrameStatus(`Render loop active · ${frameCountRef.current} frames in the last second`);
+      const drawCalls = state.gl.info.render.calls;
+      const triangles = state.gl.info.render.triangles;
+      const canvas = state.gl.domElement;
+      canvas.dataset.rendererHeartbeat = String(Math.round(state.clock.elapsedTime * 1000));
+      canvas.dataset.renderDrawCalls = String(drawCalls);
+      canvas.dataset.renderTriangles = String(triangles);
+      canvas.dataset.webglContextLost = String(state.gl.getContext().isContextLost());
+      onFrameStatus(
+        `Render loop active · ${frameCountRef.current} frames in the last second · ${drawCalls} draw calls · ${triangles} triangles`
+      );
       frameCountRef.current = 0;
       lastReportRef.current = state.clock.elapsedTime;
     }
@@ -115,7 +124,7 @@ export const RendererDiagnosticPage: React.FC = () => {
       </header>
 
       <div className="grid min-h-0 flex-1 grid-cols-1 gap-4 p-4 md:grid-cols-[minmax(0,1fr)_300px] md:p-6">
-        <section className="relative min-h-[42vh] overflow-hidden rounded-xl border border-white/10 bg-[#101722] md:min-h-0">
+        <section data-testid="renderer-diagnostic-canvas" className="relative min-h-[42vh] overflow-hidden rounded-xl border border-white/10 bg-[#101722] md:min-h-0">
           <Canvas
             shadows
             dpr={[1, 1.5]}
@@ -127,6 +136,8 @@ export const RendererDiagnosticPage: React.FC = () => {
               </div>
             }
             onCreated={({ gl }) => {
+              gl.domElement.id = 'renderer-diagnostic-canvas';
+              gl.domElement.dataset.testid = 'renderer-diagnostic-canvas';
               const context = gl.getContext();
               const version = String(context.getParameter(context.VERSION));
               const renderer = String(context.getParameter(context.RENDERER));
@@ -148,6 +159,7 @@ export const RendererDiagnosticPage: React.FC = () => {
               {(['bare', 'character', 'environment', 'postprocessing'] as DiagnosticMode[]).map((value) => (
                 <button
                   key={value}
+                  data-testid={`diagnostic-mode-${value}`}
                   type="button"
                   onClick={() => {
                     setMode(value);
@@ -172,7 +184,7 @@ export const RendererDiagnosticPage: React.FC = () => {
           <section className="rounded-lg border border-white/10 bg-black/20 p-3">
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-[#8f9db2]">Runtime</p>
             <p className="mt-2 break-words text-xs leading-relaxed text-[#e5d7b7]">{rendererInfo}</p>
-            <p className="mt-2 text-xs leading-relaxed text-[#aeb9c8]">{frameStatus}</p>
+            <p data-testid="renderer-frame-status" className="mt-2 text-xs leading-relaxed text-[#aeb9c8]">{frameStatus}</p>
           </section>
 
           <section className="mt-auto border-t border-white/10 pt-3">
