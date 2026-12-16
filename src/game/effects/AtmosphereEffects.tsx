@@ -10,15 +10,54 @@ export const StudioEnvironmentRig: React.FC = () => {
   const quality = useGameStore((s) => s.settings.graphicsQuality);
 
   useEffect(() => {
-    const pmrem = new THREE.PMREMGenerator(gl);
-    const envScene = new RoomEnvironment();
-    const envTarget = pmrem.fromScene(envScene, 0.04);
-    scene.environment = envTarget.texture;
-    scene.environmentIntensity = quality === 'ultra' ? 0.78 : 0.65;
+    const previousEnvironment = scene.environment;
+    const previousIntensity = scene.environmentIntensity;
+    let pmrem: THREE.PMREMGenerator | null = null;
+    let envTarget: THREE.WebGLRenderTarget | null = null;
+    let envScene: THREE.Scene | null = null;
+
+    try {
+      // PMREM generation can fail on constrained GPU / browser runtimes.
+      // It is a visual enhancement only; failure must never take down gameplay.
+      pmrem = new THREE.PMREMGenerator(gl);
+      envScene = new RoomEnvironment();
+      envTarget = pmrem.fromScene(envScene, 0.04);
+
+      if (!envTarget?.texture) {
+        throw new Error('RoomEnvironment did not produce an environment texture.');
+      }
+
+      scene.environment = envTarget.texture;
+      scene.environmentIntensity = quality === 'ultra' ? 0.78 : 0.65;
+    } catch (error) {
+      // Continue with the scene's ambient and direct lighting when PMREM fails.
+      scene.environment = previousEnvironment;
+      scene.environmentIntensity = previousIntensity;
+      console.warn(
+        '[Dhruvendra] Studio environment generation failed; continuing without image-based lighting.',
+        error
+      );
+    }
 
     return () => {
-      envTarget.dispose();
-      pmrem.dispose();
+      if (scene.environment === envTarget?.texture) {
+        scene.environment = previousEnvironment;
+        scene.environmentIntensity = previousIntensity;
+      }
+
+      envTarget?.dispose();
+      pmrem?.dispose();
+
+      // RoomEnvironment is temporary input geometry for PMREM. Dispose its
+      // private resources after the generated render target has been released.
+      envScene?.traverse((object) => {
+        const mesh = object as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        mesh.geometry?.dispose();
+
+        const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        materials.forEach((material) => material.dispose());
+      });
     };
   }, [gl, scene, quality]);
 
