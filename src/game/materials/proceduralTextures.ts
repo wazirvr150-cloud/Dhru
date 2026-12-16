@@ -1,26 +1,74 @@
 import * as THREE from 'three';
 
-let cachedSoftwareGl: boolean | null = null;
+export interface WebGLCapabilityReport {
+  supported: boolean;
+  software: boolean;
+  version: string;
+  renderer: string;
+  message: string;
+}
 
-export function isSoftwareWebGL(): boolean {
-  if (cachedSoftwareGl !== null) return cachedSoftwareGl;
+let cachedWebGLCapabilityReport: WebGLCapabilityReport | null = null;
+
+/**
+ * Three.js r163+ requires WebGL 2. Probe the same API the production renderer
+ * requires; a WebGL 1 context is not a valid success signal for this game.
+ */
+export function getWebGLCapabilityReport(): WebGLCapabilityReport {
+  if (cachedWebGLCapabilityReport) return cachedWebGLCapabilityReport;
+
+  let context: WebGL2RenderingContext | null = null;
   try {
     const canvas = document.createElement('canvas');
-    const gl = canvas.getContext('webgl2') || canvas.getContext('webgl');
-    if (!gl) {
-      cachedSoftwareGl = true;
-      return true;
+    context = canvas.getContext('webgl2');
+
+    if (!context) {
+      cachedWebGLCapabilityReport = {
+        supported: false,
+        software: true,
+        version: 'WebGL 2 unavailable',
+        renderer: 'Unavailable',
+        message: 'This browser could not create a WebGL 2 context.',
+      };
+      return cachedWebGLCapabilityReport;
     }
-    const ext = gl.getExtension('WEBGL_debug_renderer_info');
-    const param = ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER;
-    const gpu = String(gl.getParameter(param) || '');
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    cachedSoftwareGl = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(gpu);
-    return cachedSoftwareGl;
-  } catch {
-    cachedSoftwareGl = false;
-    return false;
+
+    const debugInfo = context.getExtension('WEBGL_debug_renderer_info');
+    const rendererParam = debugInfo ? debugInfo.UNMASKED_RENDERER_WEBGL : context.RENDERER;
+    const renderer = String(context.getParameter(rendererParam) || 'Unknown renderer');
+    const version = String(context.getParameter(context.VERSION) || 'WebGL 2');
+    const software = /SwiftShader|llvmpipe|softpipe|Software|Basic Render/i.test(renderer);
+
+    cachedWebGLCapabilityReport = {
+      supported: true,
+      software,
+      version,
+      renderer,
+      message: software
+        ? 'WebGL 2 is available through a software renderer. Reduced graphics settings are recommended.'
+        : 'WebGL 2 is available.',
+    };
+
+    return cachedWebGLCapabilityReport;
+  } catch (error) {
+    cachedWebGLCapabilityReport = {
+      supported: false,
+      software: true,
+      version: 'WebGL 2 check failed',
+      renderer: 'Unavailable',
+      message:
+        error instanceof Error
+          ? `WebGL 2 initialization failed: ${error.message}`
+          : 'WebGL 2 initialization failed.',
+    };
+    return cachedWebGLCapabilityReport;
+  } finally {
+    context?.getExtension('WEBGL_lose_context')?.loseContext();
   }
+}
+
+export function isSoftwareWebGL(): boolean {
+  return getWebGLCapabilityReport().software;
 }
 
 const textureCache = new Map<string, THREE.CanvasTexture>();
