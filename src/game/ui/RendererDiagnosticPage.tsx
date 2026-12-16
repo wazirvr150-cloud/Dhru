@@ -4,6 +4,7 @@ import * as THREE from 'three';
 import { CharacterRig } from '../characters/CharacterRig';
 import { StudioEnvironmentRig } from '../effects/AtmosphereEffects';
 import { PostProcessingRig } from '../effects/PostProcessingRig';
+import { getWebGLCapabilityReport } from '../materials/proceduralTextures';
 
 type DiagnosticMode = 'bare' | 'character' | 'environment' | 'postprocessing';
 
@@ -99,7 +100,12 @@ const DiagnosticScene: React.FC<{
  */
 export const RendererDiagnosticPage: React.FC = () => {
   const [mode, setMode] = useState<DiagnosticMode>('bare');
-  const [rendererInfo, setRendererInfo] = useState('Waiting for WebGL renderer…');
+  const [rendererInfo, setRendererInfo] = useState(() => {
+    const report = getWebGLCapabilityReport();
+    return report.supported
+      ? `${report.version} · ${report.renderer} · WebGL 2 preflight passed`
+      : report.message;
+  });
   const [frameStatus, setFrameStatus] = useState('Waiting for first rendered frame…');
 
   return (
@@ -123,7 +129,7 @@ export const RendererDiagnosticPage: React.FC = () => {
             gl={{ antialias: true, powerPreference: 'high-performance' }}
             fallback={
               <div className="flex h-full items-center justify-center bg-[#101722] p-6 text-center text-sm text-rose-300">
-                WebGL 2 renderer could not be created.
+                WebGL 2 renderer initialization failed after the browser capability check. Check browser GPU settings and reload.
               </div>
             }
             onCreated={({ gl }) => {
