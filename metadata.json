@@ -1,0 +1,8 @@
+{
+  "name": "Dhruvendra: The Treasure Seeker",
+  "description": "A cinematic 3D third-person Indian fantasy action-adventure game following Prince Dhruvendra's journey from Aranyapura through five spiritual trials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
