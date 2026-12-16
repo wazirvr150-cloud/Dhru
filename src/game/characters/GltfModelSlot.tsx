@@ -72,6 +72,14 @@ export const GltfModelSlot: React.FC<GltfModelSlotProps> = ({ slotKey, animState
   useEffect(() => {
     let cancelled = false;
 
+    // Clear the previous slot immediately so outfit/character changes never
+    // briefly render the prior GLB while the next model is loading.
+    mixerRef.current?.stopAllAction();
+    mixerRef.current = null;
+    actionsRef.current.clear();
+    currentActionRef.current = null;
+    setLoadedScene(null);
+
     loadManifestOnce().then((manifest) => {
       const path = manifest.characters?.[slotKey];
       if (!path || cancelled) return;
@@ -111,6 +119,7 @@ export const GltfModelSlot: React.FC<GltfModelSlotProps> = ({ slotKey, animState
       mixerRef.current?.stopAllAction();
       mixerRef.current = null;
       actionsRef.current.clear();
+      currentActionRef.current = null;
     };
   }, [slotKey]);
 
@@ -129,8 +138,11 @@ export const GltfModelSlot: React.FC<GltfModelSlotProps> = ({ slotKey, animState
       if (nextAction) break;
     }
 
+    // Never play an arbitrary first clip (for example an attack or death
+    // animation) when the requested locomotion clip is missing. Prefer a
+    // recognizable idle clip, otherwise keep the model in its authored pose.
     if (!nextAction) {
-      nextAction = actionsRef.current.values().next().value;
+      nextAction = actionsRef.current.get('idle');
     }
 
     if (nextAction && nextAction !== currentActionRef.current) {

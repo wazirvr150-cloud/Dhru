@@ -1,14 +1,25 @@
-# Optional AAA GLTF / GLB Asset Slots
+# Character and Prop GLB Asset Slots
 
-*Dhruvendra: The Treasure Seeker* ships with high-detail sculpted procedural character rigs, facial animation, layered cloth physics, and procedural PBR materials so the entire 9-chapter adventure plays cleanly offline with zero missing-asset errors.
+*Dhruvendra: The Treasure Seeker* uses built-in procedural character rigs and scene geometry by default. Optional authored GLB assets can replace individual character slots when supplied and registered below.
 
-To plug in custom sculpted & rigged `.glb` assets:
+## Adding a character model
 
-1. Place `.glb` files (Draco or standard GLB, Y-up, 1 unit = 1 meter, feet resting at `y = 0`, facing `+Z`) into `public/models/`.
-2. Register the file URL inside `public/models/manifest.json` (for example, `"dhruvendra_prince": "/models/dhruvendra_prince.glb"`).
-3. Include standard embedded animation clips for automatic `AnimationMixer` crossfade blending:
-   - Locomotion: `Idle`, `Walk`, `Run`, `Sprint`, `Jump`, `Fall`, `Land`
-   - Combat: `Attack1`, `Attack2`, `AttackHeavy`, `Block`, `Parry`, `Dodge`, `Hit`, `Stagger`
-   - Narrative: `Kneel`, `Surrender`, `PlayFlute`
+1. Place a licensed .glb file in public/models/.
+2. Register its public path in public/models/manifest.json, for example:
+   {
+     "characters": {
+       "dhruvendra_prince": "/models/dhruvendra_prince.glb"
+     }
+   }
+3. Use a rigged skeletal model with Y-up orientation, approximately 1 unit = 1 metre, feet at y = 0, and the character facing +Z.
+4. Include embedded animation clips where available. The runtime searches case-insensitively for these animation names/aliases:
 
-When a slot is `null` in `manifest.json`, the game seamlessly renders its upgraded sculpted procedural rig without attempting network requests.
+   - Locomotion: Idle, Walk, Run, Sprint, Jump, Fall, Land
+   - Combat: Attack1, Attack2, AttackHeavy, Block, Parry, Dodge, Hit, Stagger
+   - Narrative: Kneel, Surrender, PlayFlute
+
+If a manifest slot is null, or the registered model cannot be loaded, the corresponding procedural fallback remains visible. If a requested animation clip is unavailable, the runtime uses a named Idle clip when present; it does not start an unrelated animation.
+
+## Current asset status
+
+The checked-in manifest.json intentionally leaves the character and prop slots empty. No production character GLB files are bundled in this repository at this time. Replace the procedural fallbacks with appropriately licensed and tested assets as they become available.
