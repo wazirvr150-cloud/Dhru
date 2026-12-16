@@ -1,68 +1,18 @@
-import React, { useEffect, useMemo, useRef } from 'react';
-import { useFrame, useThree } from '@react-three/fiber';
+import React, { useMemo, useRef } from 'react';
+import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { isSoftwareWebGL } from '../materials/proceduralTextures';
 import { useGameStore } from '../../store/gameStore';
 
-export const StudioEnvironmentRig: React.FC = () => {
-  const { gl, scene } = useThree();
-  const quality = useGameStore((s) => s.settings.graphicsQuality);
-
-  useEffect(() => {
-    const previousEnvironment = scene.environment;
-    const previousIntensity = scene.environmentIntensity;
-    let pmrem: THREE.PMREMGenerator | null = null;
-    let envTarget: THREE.WebGLRenderTarget | null = null;
-    let envScene: THREE.Scene | null = null;
-
-    try {
-      // PMREM generation can fail on constrained GPU / browser runtimes.
-      // It is a visual enhancement only; failure must never take down gameplay.
-      pmrem = new THREE.PMREMGenerator(gl);
-      envScene = new RoomEnvironment();
-      envTarget = pmrem.fromScene(envScene, 0.04);
-
-      if (!envTarget?.texture) {
-        throw new Error('RoomEnvironment did not produce an environment texture.');
-      }
-
-      scene.environment = envTarget.texture;
-      scene.environmentIntensity = quality === 'ultra' ? 0.78 : 0.65;
-    } catch (error) {
-      // Continue with the scene's ambient and direct lighting when PMREM fails.
-      scene.environment = previousEnvironment;
-      scene.environmentIntensity = previousIntensity;
-      console.warn(
-        '[Dhruvendra] Studio environment generation failed; continuing without image-based lighting.',
-        error
-      );
-    }
-
-    return () => {
-      if (scene.environment === envTarget?.texture) {
-        scene.environment = previousEnvironment;
-        scene.environmentIntensity = previousIntensity;
-      }
-
-      envTarget?.dispose();
-      pmrem?.dispose();
-
-      // RoomEnvironment is temporary input geometry for PMREM. Dispose its
-      // private resources after the generated render target has been released.
-      envScene?.traverse((object) => {
-        const mesh = object as THREE.Mesh;
-        if (!mesh.isMesh) return;
-        mesh.geometry?.dispose();
-
-        const materials = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-        materials.forEach((material) => material.dispose());
-      });
-    };
-  }, [gl, scene, quality]);
-
-  return null;
-};
+/**
+ * Image-based lighting is temporarily disabled in production.
+ *
+ * Live WebGL 2 testing isolated a renderer crash to the PMREMGenerator /
+ * RoomEnvironment path. Direct scene lights remain active, so gameplay can
+ * render without depending on this optional reflection environment. Re-enable
+ * PMREM only after it passes the deployed browser/GPU validation matrix.
+ */
+export const StudioEnvironmentRig: React.FC = () => null;
 
 interface ParticleFieldProps {
   mode: 'dust' | 'fireflies' | 'embers' | 'ash' | 'sand' | 'spray' | 'lotus_mist';
