@@ -94,17 +94,18 @@ These changes improve stability and recoverability; they do not substitute for b
 
 ## Latest browser QA – December 16, 2026
 
-A live browser smoke test was run against the deployed public site:
+Two live browser sessions against the public Render site produced inconsistent results, so the renderer is not considered stable yet:
 
-- WebGL 2 initialized on the diagnostics page at a 914 × 554 canvas size.
-- Bare React Three Fiber rendering sustained approximately 61 reported frames per second during the observation window.
-- The procedural character preview rendered at approximately 17 reported frames per second; this is a reason to profile character complexity on target hardware rather than assume a universal performance level.
-- The environment hook test rendered at approximately 61 reported frames per second. The production environment hook is currently a no-op because image-based lighting remains disabled.
-- The public title screen displayed the 3D character, circular arena, and particle effects.
-- No persistent renderer-recovery overlay or visible console error was observed during this run.
-- The run did not reach the prologue or Chapter 01. The menu actions did not yet expose stable DOM identifiers for browser automation, so gameplay-scene verification remains open.
+- The first session initialized WebGL 2 at 914 × 554 and observed approximately 61 reported frames per second for the bare R3F and environment-hook tests, and approximately 17 for the procedural character preview. The title screen displayed a 3D character, circular arena, and particles.
+- After the latest merge, the menu's stable IDs and the fourth post-processing diagnostic mode were present on the live site.
+- In the second session, selecting the post-processing diagnostic immediately displayed the renderer-recovery overlay. Subsequent bare and procedural-character modes in that same session showed blank output.
+- The same second session reached both the prologue and Chapter 01 via the new menu identifiers, but neither scene showed visible 3D world geometry.
+- Because the two sessions disagree, these results are recorded as a reproducible-risk signal rather than proof that every device fails. Production rendering requires another fresh-session browser pass after the mitigation below.
 
-The follow-up quality branch adds stable accessible identifiers to the menu actions and adds a dedicated post-processing isolation mode to `?rendererDiagnostic=1`. The new post-processing mode still needs a browser run after deployment.
+Production mitigation in this follow-up branch:
+- Removed EffectComposer / UnrealBloomPass from the normal gameplay canvas. High/ultra presets no longer activate this unverified renderer path.
+- Kept post-processing available only on the isolated renderer diagnostics page.
+- Reused the same diagnostic WebGL canvas when switching test layers instead of remounting it for every selection, reducing unnecessary WebGL context creation/disposal.
 
 ## Current production gates
 
