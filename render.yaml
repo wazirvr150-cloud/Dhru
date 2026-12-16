@@ -3,6 +3,7 @@ services:
     name: dhruvendra-treasure-seeker
     runtime: static
     branch: main
+    autoDeployTrigger: checksPass
     buildCommand: bun install --frozen-lockfile && bun run build
     staticPublishPath: ./dist
     previews:
