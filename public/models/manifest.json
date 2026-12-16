@@ -1,0 +1,24 @@
+{
+  "version": 1,
+  "description": "Optional external GLTF/GLB asset slots for Dhruvendra: The Treasure Seeker. Populate any slot path (e.g. \"/models/dhruvendra_prince.glb\") to override the built-in high-detail procedural character rig with a rigged skeletal GLB.",
+  "characters": {
+    "dhruvendra_prince": null,
+    "dhruvendra_traveler": null,
+    "dhruvendra_awakened": null,
+    "raj_aryan": null,
+    "veerath": null,
+    "agnika": null,
+    "meera": null,
+    "malini": null,
+    "flame_warden": null,
+    "monk": null,
+    "child": null,
+    "guard": null
+  },
+  "props": {
+    "wooden_sword": null,
+    "ember_blade": null,
+    "golden_chalice": null,
+    "ananta_lotus": null
+  }
+}

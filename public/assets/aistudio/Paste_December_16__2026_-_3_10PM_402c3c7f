@@ -1,0 +1,1014 @@
+# MASTER GAME DEVELOPMENT PROMPT
+## DHRUVENDRA: THE TREASURE SEEKER
+### A Cinematic AAA-Style 3D Fantasy Action-Adventure Game
+
+Act as a complete AAA game development studio consisting of a senior game director, Unreal-quality environment artist, 3D technical artist, gameplay programmer, physics engineer, animation director, cinematic director, sound designer, composer, UI/UX designer and QA engineer.
+
+Your task is to transform the complete story of **DHRUVENDRA – THE TREASURE SEEKER** into a fully playable, immersive, cinematic third-person 3D adventure game.
+
+This must be a REAL INTERACTIVE GAME, not a static website, not a book-reading interface, not a collection of 3D images, and not a simple walking simulator.
+
+The player must experience the story through exploration, physical interactions, puzzles, combat, emotional conversations, cinematic cutscenes and meaningful challenges.
+
+---
+
+# 1. TECHNOLOGY AND GAME ENGINE
+
+Build the complete application using:
+
+- React + TypeScript.
+- Vite as the development environment.
+- Three.js as the 3D rendering engine.
+- React Three Fiber for React-based 3D scene management.
+- React Three Drei for camera, environment and 3D utilities.
+- Rapier Physics (@react-three/rapier) for realistic physics and collisions.
+- Zustand or an equivalent lightweight state manager for game state.
+- Web Audio API for sound management and spatial audio.
+- Post-processing for cinematic visual effects.
+
+Install compatible npm packages as required.
+
+Use a clean, modular architecture.
+
+Do not put the entire game into one React component.
+
+Create separate systems for:
+- Game engine and scene management.
+- Player controller.
+- Camera controller.
+- Physics engine.
+- Character and animation systems.
+- NPC interactions and dialogue.
+- Combat and enemy AI.
+- Quest and chapter progression.
+- Inventory and journal.
+- Audio and soundtrack management.
+- UI and menus.
+- Save/load functionality.
+
+The game must run directly in the browser.
+
+---
+
+# 2. CREATIVE DIRECTION AND VISUAL IDENTITY
+
+Create a premium cinematic Indian fantasy world inspired by ancient Indian architecture, mystical landscapes, historical kingdoms and spiritual symbolism.
+
+Visual direction:
+
+- Photorealistic or high-end stylized-realistic 3D.
+- Cinematic global illumination.
+- Realistic dynamic shadows.
+- High-quality PBR materials.
+- Atmospheric volumetric lighting.
+- Realistic water and reflections.
+- Detailed vegetation.
+- Beautiful particle effects.
+- Realistic fire, smoke, dust and fog.
+- Dynamic sky and cloud systems.
+- Cinematic depth of field.
+- Film-quality color grading.
+- Professional camera composition.
+
+Avoid cartoonish mobile-game graphics, flat environments, cheap-looking textures and primitive placeholder worlds.
+
+Every location must have its own identity, lighting, atmosphere and environmental storytelling.
+
+Design the world to feel ancient, mysterious, beautiful and dangerous.
+
+# 3. MAIN CHARACTER AND CHARACTER DESIGN
+
+Create consistent, recognizable 3D characters with detailed clothing, facial expressions, body proportions, hairstyles and animation rigs.
+
+Maintain the same character appearance in gameplay, dialogue sequences and cinematic cutscenes.
+
+### Dhruvendra – Main Protagonist
+A prince who abandons his royal identity to discover the true meaning of life.
+
+Character development:
+- Initially a royal prince.
+- Becomes a wandering seeker.
+- Faces physical and psychological trials.
+- Learns compassion, courage, reflection, silence and humility.
+- Finally discovers the treasure of inner stillness.
+
+His appearance, clothing and equipment should evolve naturally throughout the journey.
+
+### Raj Aryan – Mentor
+An elderly spiritual teacher with patched robes, a calm expression and a wise personality.
+
+He guides Dhruvendra but never simply gives away the answers.
+
+### Agnika – The Flame of the Heart
+Dhruvendra's beloved.
+
+A gifted poet with a graceful presence, emotionally expressive face and beautiful clothing.
+
+Her scenes must communicate love, sacrifice, longing and emotional connection.
+
+### Veerath – The Rival
+Dhruvendra's childhood friend turned adversary.
+
+A powerful warrior prince wearing dark serpent-inspired armor.
+
+His combat style should be aggressive, precise and disciplined.
+
+### Meera – The Silent Oracle
+A mysterious, mute oracle.
+
+She communicates through facial expressions, gestures, drawings and mystical symbols.
+
+### Additional Characters
+- Malini – Palace handmaiden.
+- Flame Warden – Guardian of the Ember Blade.
+- The mysterious child in the Silent Lands.
+- The Monk – Guardian of the Key of Silence.
+- The Shadow Voice – A psychological, non-physical manifestation of ego and temptation.
+
+Use distinct personality, movement, animation and dialogue for each character.
+
+---
+
+# 4. COMPLETE STORY AND CHAPTER DESIGN
+
+IMPORTANT: Use the complete uploaded HTML story as the primary narrative source. Extract all chapter paragraphs, dialogue, scenes and character information. Preserve the original narrative, important conversations, character relationships and ending.
+
+Do not rewrite the story into an unrelated fantasy adventure.
+
+Create the following playable story chapters.
+
+## INTRODUCTION – THE KINGDOM OF ARANYAPURA
+
+Create a breathtaking cinematic opening.
+
+Show:
+- A massive ancient Indian kingdom.
+- Royal palace architecture.
+- Water fountains.
+- Palace guards.
+- Villages and distant forests.
+- Aerial cinematic camera movements.
+- A royal throne and coronation preparations.
+
+Introduce Dhruvendra and his internal conflict.
+
+Opening narration:
+
+"To seek the treasure is to renounce the world—not to escape it, but to transcend it."
+
+Introduce the central mystery: What lies beyond power?
+
+Transition into the first chapter.
+
+## CHAPTER 01 – THE DREAM OF THE FLUTE
+
+Location: Royal Palace and Dream Forest.
+
+Begin at night inside Dhruvendra's royal chamber.
+
+Gameplay:
+- Explore the palace.
+- Move around the royal chamber.
+- Interact with objects.
+- Approach the palace window.
+- Experience the mysterious flute melody.
+- Trigger the dream sequence.
+
+Dream sequence:
+- Enter an atmospheric dark forest.
+- Follow the distant flute sound.
+- Navigate twisted trees and shadows.
+- Discover the black stone pedestal.
+- Approach the glowing orb.
+- Watch it turn into ash.
+- Experience the mysterious voice.
+
+Create a cinematic wake-up sequence.
+
+Show the crown resting beside the prince.
+
+Emphasize his decision to follow the mysterious calling rather than pursue the throne.
+
+## CHAPTER 02 – ECHOES IN THE PALACE WALLS
+
+Location: Grand Royal Library.
+
+Create a massive ancient library filled with:
+- Towering bookshelves.
+- Ancient manuscripts.
+- Dust particles.
+- Stained-glass windows.
+- Bronze braziers.
+- Hidden cabinets.
+- Secret passages.
+- Ancient statues.
+
+Gameplay:
+- Stealth exploration.
+- Search ancient archives.
+- Interact with scrolls.
+- Solve an ancient symbol puzzle.
+- Discover the Ananta Map fragment.
+- Avoid the palace guard.
+- Hide behind bookshelves.
+- Investigate the mysterious raven statue.
+
+Create a puzzle involving the five-petal symbol and ancient writing.
+
+Reveal the clue:
+
+"When full moon's silver kiss graces the Lotus of Ash, the path will open."
+
+Introduce the Ananta Map and its five-petal symbolism.
+
+## CHAPTER 03 – FAREWELL TO FRIENDSHIP
+
+Location: Palace Archways and Eastern Ramparts.
+
+Introduce Raj Aryan.
+
+Create meaningful dialogue scenes between Dhruvendra and Raj Aryan.
+
+The mentor explains the hidden locations:
+- Cavern of Cinders.
+- Moonlit Lake.
+- Ruined Temple.
+- Silent Lands.
+
+Establish the danger of Veerath and the forces seeking the treasure.
+
+Create a cinematic sequence overlooking the eastern forests.
+
+## CHAPTER 04 – THE TRIAL OF FIRE
+
+Location: Training Grounds and Cavern of Cinders.
+
+First sequence – Training Grounds:
+
+Introduce Veerath.
+
+Create a fully playable sword sparring experience between Dhruvendra and Veerath.
+
+Gameplay:
+- Sword blocking.
+- Attacking.
+- Dodging.
+- Combat movement.
+- Timing-based parrying.
+- Lock-on targeting.
+- Animated sword clashes.
+
+Make the fight emotionally meaningful.
+
+Veerath eventually breaks Dhruvendra's wooden sword and ends their friendship.
+
+Show Raj Aryan comforting Dhruvendra.
+
+Second sequence – Cavern of Cinders:
+
+Build a massive volcanic cavern with:
+- Molten lava.
+- Basalt formations.
+- Narrow pathways.
+- Falling rocks.
+- Steam vents.
+- Glowing cracks.
+- Lava waterfalls.
+- Massive underground chambers.
+
+Gameplay:
+- Navigate dangerous terrain.
+- Avoid falling rocks.
+- Cross narrow platforms.
+- Avoid lava.
+- Explore hidden areas.
+- Reach the Ember Blade chamber.
+
+Introduce the Flame Warden.
+
+Create a cinematic boss encounter with realistic sword and spear animations, fire effects and physical collisions.
+
+The final challenge must test courage rather than simply killing the enemy.
+
+Dhruvendra must overcome his fear and release his weapon to prove his resolve.
+
+Reward: The Ember Blade.
+
+## CHAPTER 05 – THE LOVER'S LAST LOOK
+
+Location: Moonlit Lake.
+
+Create an exceptionally beautiful romantic fantasy environment.
+
+Include:
+- A large reflective lake.
+- Moonlight.
+- Floating lotus flowers.
+- A wooden pavilion.
+- Willow trees.
+- Lanterns.
+- Water reflections.
+- Soft mist.
+- Gentle wind.
+- Distant mountains.
+
+Introduce Agnika.
+
+Make this an emotional cinematic chapter.
+
+Gameplay:
+- Explore the lake surroundings.
+- Walk along the wooden bridge.
+- Interact with Agnika.
+- Experience their conversation.
+- Discover the map clue.
+- Receive the flute pendant.
+- Experience her farewell song.
+
+Create detailed character facial animation.
+
+Use close-up cinematic shots to communicate emotions.
+
+The final scene should show Dhruvendra finding the Lotus petal containing the clue:
+
+"Where love and sacrifice meet under moon and stillness, the path is whole."
+
+Keep the emotional meaning of the original scene.
+
+## CHAPTER 06 – THE TALKING MIRROR
+
+Location: Ruined Temple of Mirrors.
+
+Create a mysterious temple beside a mist-covered lagoon.
+
+Environment:
+- Half-submerged ruins.
+- Broken marble pillars.
+- Ancient mirror chambers.
+- Reflective water.
+- Vines.
+- Floating particles.
+- Magical silver lighting.
+
+Introduce Meera.
+
+Gameplay:
+- Explore the temple.
+- Interact with mirrors.
+- Solve reflection-based puzzles.
+- Discover hidden passages.
+- Observe the multiple reflections of Dhruvendra.
+- Understand the different identities he has carried.
+
+Create a meaningful identity puzzle.
+
+The player must recognize the true self beyond titles and appearances.
+
+Unlock the hidden crystalline mirror.
+
+Use the Ananta Map and the Lotus petal to unlock the fifth and final map fragment.
+
+Create a cinematic moment showing the five petals joining into a complete Ananta Map.
+
+Transition to the Silent Lands.
+
+## CHAPTER 07 – HUNGER IN THE SILENT LANDS
+
+Location: Desert of Shades.
+
+Build a massive, mysterious gray desert.
+
+Features:
+- Moving sand dunes.
+- Wind simulation.
+- Sandstorms.
+- Atmospheric distortion.
+- Footprint trails.
+- Desert fog.
+- Ancient obelisks.
+- Forgotten ruins.
+
+Gameplay:
+- Navigate the desert.
+- Manage physical endurance.
+- Search for safe routes.
+- Experience exhaustion and dehydration through gameplay effects.
+- Follow the mentor.
+
+Introduce the mysterious child lying beneath the sand.
+
+Create an important moral moment.
+
+Dhruvendra must choose compassion and share his remaining water.
+
+Do not make compassion a trivial optional bonus. It is a core story event.
+
+Reward:
+- The Basin of Mercy opens.
+- A safe passage appears.
+- The child gives Dhruvendra a mysterious pebble.
+
+Use the pebble as a meaningful inventory object.
+
+The desert becomes less threatening after the act of compassion.
+
+## CHAPTER 08 – THE MONK AND THE SWORD
+
+Location: Forest of Whispers and Skyfall Cliffs.
+
+First sequence – Forest of Whispers:
+
+Build an ancient forest filled with:
+- Massive banyan trees.
+- Twisted roots.
+- Ancient stones.
+- Floating mist.
+- Wind sounds.
+- Mysterious whispers.
+
+Introduce the Monk.
+
+Create a spiritual challenge.
+
+The Monk requires Dhruvendra to lay down the Ember Blade.
+
+Make this an interactive decision and story moment.
+
+Dhruvendra must recognize that true power does not depend on weapons.
+
+Reward: Key of Silence.
+
+Second sequence – Skyfall Cliffs:
+
+Build gigantic cliffs overlooking a violent ocean.
+
+Features:
+- Realistic waves.
+- Strong wind.
+- Sea spray.
+- Narrow stone ledges.
+- Dangerous drops.
+- Storm lighting.
+- Hidden ancient pathways.
+
+Gameplay:
+- Precision platforming.
+- Jumping.
+- Careful balancing.
+- Wind resistance.
+- Edge detection.
+- Physics-based movement.
+
+When the Key of Silence is activated, reveal a magical stone causeway.
+
+The player must cross the invisible bridge.
+
+At the destination, create a massive ancient stone gate with the five-petal Ananta Map engraved on it.
+
+Insert the Key of Silence to unlock the sanctuary.
+
+## CHAPTER 09 – THE EDGE OF THE MAP
+
+Location: Inner Sanctuary and Royal Palace of Aranyapura.
+
+First sequence – The Treasure Sanctuary:
+
+Create a grand circular underground chamber.
+
+Place an elegant golden chalice above a white marble pedestal.
+
+A beam of sunlight must illuminate the centre of the chamber.
+
+No unnecessary enemies.
+
+Create a peaceful, mysterious final experience.
+
+The player approaches the chalice and interacts with it.
+
+Trigger the vision of Dhruvendra's journey:
+- His royal past.
+- Veerath.
+- Agnika.
+- The Ember Blade.
+- The Mirror Temple.
+- The Silent Lands.
+- The Monk.
+- His transformation.
+
+Reveal the central truth:
+
+"The greatest treasure is not gold, power or a kingdom. It is the stillness of the awakened soul."
+
+Dhruvendra understands that the journey itself was the treasure.
+
+Second sequence – Return to Aranyapura:
+
+Return to the royal palace.
+
+Create a massive cinematic royal court scene.
+
+Dhruvendra enters carrying the golden chalice and Key of Silence.
+
+He explains the five paths:
+- Flame burns away doubt.
+- Sorrow awakens compassion.
+- Reflection reveals the self.
+- Silence grants clarity.
+- Humility crowns wisdom.
+
+Show the kingdom transforming through compassion, justice and wisdom.
+
+End with Dhruvendra walking away from the palace without the crown.
+
+Show ravens flying across the morning sky.
+
+Finish with the distant melody of the flute.
+
+Final title:
+
+"DHRUVENDRA – THE TREASURE SEEKER"
+
+Subtitle:
+
+"THE GREATEST TREASURE WAS WITHIN."
+
+The HTML's final section titled "The Treasure Without Name" contains the author's biography. Use that material for an optional credits/about screen, not as an additional gameplay chapter or a replacement for the actual ending.
+
+---
+
+# 5. THIRD-PERSON GAMEPLAY SYSTEM
+
+Implement a complete third-person player controller.
+
+PC controls:
+
+- W / A / S / D – Movement.
+- Mouse – Camera movement.
+- Space – Jump.
+- Shift – Sprint.
+- E – Interact.
+- Left Mouse Button – Attack.
+- Right Mouse Button – Block / Aim.
+- Q – Special action where appropriate.
+- Esc – Pause menu.
+- F – Optional interaction/context action.
+
+The player must have:
+- Walking animation.
+- Running animation.
+- Sprinting animation.
+- Jump animation.
+- Falling animation.
+- Landing animation.
+- Idle breathing.
+- Turning animations.
+- Sword combat animations.
+- Dodge animation.
+- Interaction animations.
+- Emotional gestures.
+- Climbing and ledge movement where needed.
+
+Include smooth transitions between animation states.
+
+Use a third-person follow camera with:
+- Smooth camera damping.
+- Collision avoidance.
+- Camera obstruction handling.
+- Shoulder camera options.
+- Cinematic camera transitions.
+- Adjustable camera sensitivity.
+
+Add responsive touchscreen controls for mobile devices.
+
+# 6. REALISTIC PHYSICS ENGINE
+
+Physics is extremely important.
+
+Use Rapier Physics for genuine real-time interactions.
+
+Implement:
+
+1. Gravity and acceleration.
+2. Character collision capsule.
+3. Ground detection.
+4. Realistic jumping and falling.
+5. Surface friction.
+6. Momentum and velocity.
+7. Slope movement.
+8. Pushable physical objects.
+9. Rigid-body interactions.
+10. Sword collision detection.
+11. Environmental collision.
+12. Falling rocks.
+13. Wind forces on cliff sections.
+14. Physical projectile interactions.
+15. Water and environmental interaction.
+16. Stable collision handling.
+17. Checkpoint and respawn logic.
+
+Use physically sensible values and a stable fixed physics timestep.
+
+Make sure characters do not:
+- Float above the ground.
+- Pass through walls.
+- Walk through solid objects.
+- Slide uncontrollably.
+- Teleport during normal movement.
+- Fall through platforms.
+
+The environment must react to player interaction.
+
+Examples:
+- Rocks should roll and fall.
+- Wooden objects should respond to impacts.
+- Water should produce ripples.
+- Cloth and accessories should move naturally where supported.
+- Fire should produce heat haze, smoke and particles.
+- Strong wind should affect movement in exposed cliff sections.
+
+# 7. AAA ANIMATION SYSTEM
+
+Prioritize high-quality character animation.
+
+Implement skeletal animations wherever rigged models are available.
+
+Use:
+- Full-body character animation.
+- Motion blending.
+- Facial expression transitions.
+- Realistic head tracking.
+- Eye direction.
+- Hand gestures.
+- Sword attack combos.
+- Combat reactions.
+- Hit reactions.
+- Smooth turning.
+- Foot placement.
+- Cinematic dialogue animation.
+- Emotion-based animation states.
+
+Every major character must have consistent animation and appearance.
+
+Avoid stiff NPCs and characters that simply rotate toward the camera.
+
+For cutscenes, use professionally composed camera shots, character blocking, facial expressions and controlled animation timing.
+
+# 8. CINEMATIC VISUAL EFFECTS
+
+Create professional cinematic effects:
+
+- Volumetric lighting.
+- HDR environment lighting.
+- Ambient occlusion.
+- Real-time shadows.
+- Bloom.
+- Depth of field.
+- Motion blur where appropriate.
+- Film grain.
+- Atmospheric fog.
+- Fire sparks.
+- Ash particles.
+- Sand particles.
+- Rain and water droplets.
+- Magic particles.
+- Reflection effects.
+- Heat distortion.
+
+Include day/night transitions wherever the story requires them.
+
+Do not overload the GPU with unnecessary effects.
+
+# 9. MUSIC AND SOUND DESIGN
+
+Sound is essential to the storytelling.
+
+Create an original cinematic soundtrack inspired by Indian classical instruments, bansuri, sarangi, tanpura, orchestral strings, cinematic percussion and atmospheric sound design.
+
+Do not copy existing copyrighted film or game soundtracks.
+
+Create distinct musical themes:
+
+1. Main Title Theme – Grand, mysterious and spiritual.
+2. Dream of the Flute – Soft bansuri and mystical ambience.
+3. Palace Exploration – Royal orchestral atmosphere.
+4. Library – Subtle drones and mysterious textures.
+5. Veerath Duel – Intense cinematic percussion.
+6. Cavern of Cinders – Dark orchestral action score.
+7. Moonlit Lake – Emotional bansuri, strings and gentle ambience.
+8. Mirror Temple – Mysterious glass tones and ethereal layers.
+9. Silent Lands – Minimal, lonely atmospheric music.
+10. Forest of Whispers – Mystical forest ambience.
+11. Skyfall Cliffs – Powerful orchestral tension.
+12. Final Sanctuary – Peaceful, spiritual and emotionally powerful theme.
+13. Ending – A beautiful reprise of the original flute melody.
+
+Implement adaptive music.
+
+Music should change according to:
+- Exploration.
+- Dialogue.
+- Combat.
+- Puzzle solving.
+- Boss encounters.
+- Danger.
+- Emotional cutscenes.
+- Final revelation.
+
+Sound effects:
+- Realistic footsteps on different surfaces.
+- Sword impacts.
+- Cloth movement.
+- Wind.
+- Water.
+- Birds and ravens.
+- Lava.
+- Falling rocks.
+- Doors.
+- Ancient mechanisms.
+- Magical effects.
+- Character breathing.
+- Environmental ambience.
+
+Use original generated music/audio assets when available. If music generation is available, create original tracks and place them in the game's audio asset directory.
+
+Create a functional audio manager with volume settings, music crossfading and separate sound-effect and dialogue controls.
+
+Use synthesized or procedural fallback ambience when audio files are unavailable. Never leave broken audio references.
+
+Audio must begin after a valid user interaction to comply with browser autoplay restrictions.
+
+# 10. CINEMATIC CUTSCENE SYSTEM
+
+Create a reusable cutscene engine.
+
+Features:
+- Timeline-based scene sequencing.
+- Camera movement.
+- Character animation triggers.
+- Dialogue timing.
+- Facial animation.
+- Music transitions.
+- Subtitle synchronization.
+- Fade-in and fade-out.
+- Letterbox cinematic framing.
+- Skip controls.
+
+Major story moments must use cinematic presentation.
+
+Examples:
+- The first flute dream.
+- The discovery of the Ananta Map.
+- Veerath breaking the friendship.
+- The Flame Warden battle.
+- Agnika's farewell.
+- The final Mirror puzzle.
+- The child in the Silent Lands.
+- The Monk's test.
+- The final treasure revelation.
+- Dhruvendra's return to Aranyapura.
+
+# 11. GAME UI AND USER EXPERIENCE
+
+Create a beautiful AAA-inspired interface.
+
+Main menu:
+- Cinematic 3D background.
+- Dhruvendra title logo.
+- Animated character presentation.
+- Atmospheric background soundtrack.
+- Start New Game.
+- Continue.
+- Chapter Select.
+- Settings.
+- Credits.
+
+In-game HUD:
+- Minimal objective indicators.
+- Interaction prompts.
+- Health/stamina only when relevant to gameplay.
+- Current chapter title.
+- Inventory access.
+- Map and journal.
+- Subtitles.
+- Pause controls.
+
+Journal system:
+- Ananta Map.
+- Collected clues.
+- Important conversations.
+- Quest progress.
+- Character information.
+- Story memories.
+
+Settings:
+- Graphics quality.
+- Shadow quality.
+- Resolution scaling.
+- Audio volume.
+- Music volume.
+- Sound effects volume.
+- Dialogue volume.
+- Camera sensitivity.
+- Subtitle settings.
+- Control options.
+
+Use an elegant dark cinematic interface with restrained gold accents and Indian ornamental detailing.
+
+# 12. WORLD DESIGN AND LEVEL TRANSITIONS
+
+The game world should contain separate but connected environments.
+
+Each environment must have:
+- Proper collision geometry.
+- Lighting.
+- Environmental sounds.
+- Interactive objects.
+- Navigation.
+- Hidden exploration areas.
+- Quest triggers.
+- Checkpoints.
+
+Use seamless transitions where practical.
+
+Where seamless loading is too expensive, use cinematic transitions with environment streaming.
+
+Avoid empty worlds.
+
+Add environmental storytelling through architecture, inscriptions, objects, ruins, statues and visual clues.
+
+# 13. GAME PROGRESSION AND SAVE SYSTEM
+
+Implement:
+- Chapter unlocking.
+- Quest progression.
+- Inventory.
+- Collected clues.
+- Checkpoints.
+- Save game.
+- Continue game.
+- Chapter replay.
+- Story completion tracking.
+
+Save progress using localStorage initially.
+
+Do not require Firebase or a backend for the initial single-player game.
+
+The player's progress must survive browser refreshes.
+
+Do not reset progress when entering a different chapter.
+
+# 14. PERFORMANCE AND OPTIMIZATION
+
+Target:
+- 60 FPS on capable desktop hardware.
+- Stable performance on mid-range devices.
+- A scalable graphics system for weaker hardware.
+
+Use:
+- Instanced rendering.
+- LOD.
+- Frustum culling.
+- Texture compression where possible.
+- Efficient shadows.
+- Optimized particle systems.
+- Lazy loading.
+- Asset caching.
+- Efficient physics updates.
+
+Automatically reduce expensive visual effects on weaker hardware.
+
+Provide Low, Medium and High graphics presets.
+
+Avoid huge uncompressed assets.
+
+# 15. PROJECT STRUCTURE AND CODE QUALITY
+
+Organize the project into clean modules.
+
+Suggested structure:
+
+src/
+  app/
+  game/
+    engine/
+    scenes/
+    world/
+    player/
+    camera/
+    physics/
+    animation/
+    combat/
+    interactions/
+    characters/
+    quests/
+    inventory/
+    dialogue/
+    cutscenes/
+    audio/
+    save/
+    ui/
+  story/
+    chapters/
+    dialogues/
+    storyData.ts
+  assets/
+  hooks/
+  store/
+  utils/
+  styles/
+
+public/
+  models/
+  textures/
+  audio/
+  fonts/
+  environment/
+
+Keep story data separate from game logic.
+
+Create reusable character, environment, camera, animation and interaction systems.
+
+Use TypeScript types and proper error handling.
+
+If a 3D model or sound asset is missing, create a visually coherent procedural fallback and a documented asset slot. Never leave broken models, missing imports or blank environments.
+
+Do not rely on copyrighted external game assets.
+
+# 16. QUALITY ASSURANCE
+
+Before considering the game complete:
+
+- Run the application.
+- Fix TypeScript errors.
+- Fix dependency issues.
+- Fix React runtime errors.
+- Fix physics bugs.
+- Test movement and camera.
+- Test all interactive objects.
+- Test combat.
+- Test chapter transitions.
+- Test save and load.
+- Test subtitles and audio.
+- Test desktop and mobile layouts.
+- Check performance.
+- Confirm that no major chapter is missing.
+- Confirm that the story ending works.
+
+Do not declare a feature complete merely because its button or interface exists. It must actually function.
+
+# 17. IMPLEMENTATION PRIORITIES
+
+Build this as a complete playable game, not a visual mockup.
+
+Work in the following order:
+
+PHASE 1:
+Create the game architecture, main menu, 3D renderer, player controller, camera, Rapier physics and basic environment.
+
+PHASE 2:
+Build the complete Aranyapura environment and fully playable opening chapters.
+
+PHASE 3:
+Implement the remaining story environments, characters, puzzles, combat and all chapter progression.
+
+PHASE 4:
+Implement animations, facial expressions, cinematic cutscenes, adaptive soundtrack and sound effects.
+
+PHASE 5:
+Implement saving, settings, mobile support, graphics optimization and QA.
+
+PHASE 6:
+Polish lighting, materials, world detail, combat feedback, camera work and cinematic transitions.
+
+If the full scope cannot fit into one generation, preserve the complete project architecture and story structure, finish a genuinely playable vertical slice first, and then continue implementing the remaining chapters without replacing or breaking completed systems.
+
+Do not silently omit later chapters or substitute static chapter screens for gameplay.
+
+# 18. FINAL EXPECTATION
+
+I want to experience Dhruvendra's entire journey as though I am playing a premium cinematic fantasy adventure game.
+
+The experience must combine:
+
+- High-quality 3D environments.
+- Realistic physics.
+- Beautiful character animation.
+- Meaningful exploration.
+- Sword combat.
+- Intelligent puzzles.
+- Emotional storytelling.
+- Cinematic cutscenes.
+- Original music.
+- Immersive sound design.
+- Consistent character development.
+- A powerful spiritual conclusion.
+
+Most importantly, the gameplay, environments, visual effects, character actions, music and emotional scenes must all work together to communicate the original story.
+
+**DO NOT BUILD JUST A WEBSITE THAT LOOKS LIKE A GAME. BUILD AN ACTUAL PLAYABLE 3D GAME.**
+
+Begin by inspecting the story source, planning the project architecture, installing the required dependencies and implementing the working game.
+
+Do not stop after generating a landing page or a static 3D scene.
+
+Deliver a working, interactive, polished game that can be played in the browser.
