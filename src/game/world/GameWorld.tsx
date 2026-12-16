@@ -1,5 +1,5 @@
 import React, { Suspense, useEffect, useMemo, useRef } from 'react';
-import { Canvas, useFrame } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { Physics } from '@react-three/rapier';
 import type { RapierRigidBody } from '@react-three/rapier';
 import * as THREE from 'three';
@@ -27,6 +27,29 @@ const MenuBackdropScene: React.FC = () => {
     state.camera.position.set(Math.sin(t) * 6.5, 2.2, Math.cos(t) * 6.5);
     state.camera.lookAt(0, 1.3, 0);
   });
+
+/**
+ * Lightweight renderer telemetry exposed on the canvas for browser QA.
+ * This reports completed-frame draw statistics; it does not change rendering.
+ */
+const RendererHealthProbe: React.FC = () => {
+  const { gl } = useThree();
+  const lastUpdateRef = useRef(0);
+
+  useFrame((state) => {
+    if (state.clock.elapsedTime - lastUpdateRef.current < 0.5) return;
+
+    const canvas = gl.domElement;
+    canvas.dataset.rendererHeartbeat = String(Math.round(state.clock.elapsedTime * 1000));
+    canvas.dataset.renderDrawCalls = String(gl.info.render.calls);
+    canvas.dataset.renderTriangles = String(gl.info.render.triangles);
+    canvas.dataset.webglContextLost = String(gl.getContext().isContextLost());
+    lastUpdateRef.current = state.clock.elapsedTime;
+  });
+
+  return null;
+};
+
 
   return (
     <group>
@@ -149,9 +172,12 @@ export const GameWorld: React.FC<{ onCanvasElement?: (el: HTMLCanvasElement) => 
           toneMappingExposure: 1.08,
         }}
         onCreated={({ gl }) => {
+          gl.domElement.id = 'game-render-canvas';
+          gl.domElement.dataset.testid = 'game-render-canvas';
           onCanvasElement?.(gl.domElement);
         }}
       >
+        <RendererHealthProbe />
         <StudioEnvironmentRig />
         <Suspense fallback={null}>
           {phase === 'menu' || phase === 'ending' ? (
